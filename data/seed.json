@@ -1,37 +1,43 @@
 {
   "page": {
-    "heroTitle": "From registration to experiences, we’ll do it.",
-    "heroText": "We build the registration, entry, games and custom software for your event, and our team runs them with you on the day.",
     "chapters": [
       {
+        "id": "open",
+        "title": "From registration to experiences, we’ll do it.",
+        "text": "We build and run the software, games and screens behind your event."
+      },
+      {
         "id": "register",
-        "title": "Registration that knows who is coming.",
-        "text": "A student, a speaker and a journalist each see their own form. You approve the ones who need approving."
+        "title": "They sign up.",
+        "text": "Every kind of guest gets the right form, and you decide who needs approval."
       },
       {
-        "id": "entry",
-        "title": "Entry without the queue.",
-        "text": "One scan greets the guest, sends them to the right door and stops a code that was already used."
+        "id": "enter",
+        "title": "They walk in.",
+        "text": "One scan at the gate. The right door opens, and the count goes up by one."
       },
       {
-        "id": "hall",
-        "title": "A hall that answers back.",
-        "text": "Live questions, quizzes and feedback, answered from every seat and shown on the big screen."
+        "id": "play",
+        "title": "They play.",
+        "text": "Races, body-controlled games, photo booths. If it doesn’t exist yet, we build it for you."
       },
       {
-        "id": "meetings",
-        "title": "Meetings worth travelling for.",
-        "text": "Guests choose who they want to meet. When both agree, they get a time and a table."
+        "id": "stage",
+        "title": "They feel part of it.",
+        "text": "Questions and quizzes reach every phone in the crowd and come back on the big screen."
       },
       {
-        "id": "report",
-        "title": "Everything counted, in one place.",
-        "text": "Watch the day as it happens on one dashboard. The same evening, it is your report."
+        "id": "count",
+        "title": "You see it all.",
+        "text": "Everyone who signed up, came in and took part, on one dashboard."
+      },
+      {
+        "id": "yours",
+        "title": "What kind of event do you want?",
+        "text": "Tell us the idea. We’ll do it."
       }
     ],
-    "gamesTitle": "Games and experiences, made for the day.",
-    "gamesText": "Bikes that race on a big screen, games you play with your whole body, booths, quizzes and walls. If it doesn’t exist yet, we build it.",
-    "eventsTitle": "Events we’ve delivered.",
+    "eventsTitle": "Events we’ve worked on.",
     "contactTitle": "Tell us about your event.",
     "contactText": "Fill in the blanks. It goes straight to our team.",
     "phone": "+91 88668 19349",
@@ -145,6 +151,137 @@
     ]
   },
   "events": [
+    {
+      "id": "ahmedabad-shopping-festival",
+      "title": "Ahmedabad Shopping Festival",
+      "place": "Ahmedabad, Gujarat",
+      "dates": "25 December 2026 to 17 January 2027",
+      "host": "",
+      "line": "A race and a photo booth, remade for a street full of shoppers.",
+      "text": "Families came for the shops, the lights and the music. We gave them two reasons to stop on the way. Both had run at Startup Conclave two weeks earlier, and both were changed for this crowd: new colours on the screens, and Ahmedabad’s own places in the pictures.",
+      "covers": [
+        {
+          "src": "/photos/asf-pedal-crowd.webp",
+          "alt": "A crowd around the Pedal Surge bikes at the festival",
+          "wide": false
+        },
+        {
+          "src": "/photos/asf-booth.webp",
+          "alt": "Visitors waiting for their picture at the photo booth",
+          "wide": false
+        },
+        {
+          "src": "/photos/asf-stage.webp",
+          "alt": "A singer on the festival stage in blue light",
+          "wide": false
+        }
+      ],
+      "activities": [
+        {
+          "id": "ai-photo-booth",
+          "title": "AI photo booth",
+          "line": "Stand here, and be at Kankaria Lake.",
+          "why": "People queue for a picture. While it is made, they learn something about their own city.",
+          "text": "",
+          "steps": [
+            {
+              "title": "Say cheese",
+              "text": "Choose a language and start.",
+              "frame": "kiosk",
+              "image": "/screens/asf-booth-start.webp",
+              "clip": ""
+            },
+            {
+              "title": "Choose a place",
+              "text": "Twenty places in Ahmedabad, on one map.",
+              "frame": "kiosk",
+              "image": "/screens/asf-booth-places.webp",
+              "clip": ""
+            },
+            {
+              "title": "Wait, and read",
+              "text": "The lake was finished in 1451. The screen tells you so while your picture is made.",
+              "frame": "photo",
+              "image": "/photos/asf-booth.webp",
+              "clip": ""
+            },
+            {
+              "title": "There you are",
+              "text": "Kankaria Lake, its little red train, and you. Scan the code and keep it.",
+              "frame": "photo",
+              "image": "/photos/asf-booth-done.webp",
+              "clip": ""
+            }
+          ],
+          "clip": "",
+          "image": "",
+          "facts": [],
+          "published": true,
+          "part": ""
+        },
+        {
+          "id": "pedal-surge",
+          "title": "Pedal Surge",
+          "line": "Two bikes, one race, a whole crowd watching.",
+          "why": "Nobody plans to ride a bike at a shopping festival. Then a friend dares them.",
+          "text": "",
+          "steps": [
+            {
+              "title": "Under the bandhani roof",
+              "text": "Two bikes, one screen, in the festival’s purple and orange.",
+              "frame": "photo",
+              "image": "/photos/asf-pedal.webp",
+              "clip": ""
+            },
+            {
+              "title": "A crowd of its own",
+              "text": "People film their friends, then take the next turn.",
+              "frame": "photo",
+              "image": "/photos/asf-pedal-crowd.webp",
+              "clip": ""
+            }
+          ],
+          "clip": "",
+          "image": "",
+          "facts": [],
+          "published": true,
+          "part": ""
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/photos/asf-sign.webp",
+          "alt": "Our team at the Ahmedabad Shopping Festival sign",
+          "wide": true
+        },
+        {
+          "src": "/photos/asf-pedal.webp",
+          "alt": "The Pedal Surge stand under a bandhani roof",
+          "wide": false
+        },
+        {
+          "src": "/photos/asf-booth-done.webp",
+          "alt": "A finished picture on the photo booth screen",
+          "wide": false
+        },
+        {
+          "src": "/photos/asf-stage-wide.webp",
+          "alt": "A dancer on the festival stage",
+          "wide": false
+        },
+        {
+          "src": "/photos/asf-selfie.webp",
+          "alt": "Our team at the festival gate",
+          "wide": true
+        },
+        {
+          "src": "/photos/asf-team.webp",
+          "alt": "Our team in front of the Pedal Surge stand",
+          "wide": true
+        }
+      ],
+      "published": true
+    },
     {
       "id": "startup-conclave-2026",
       "title": "Startup Conclave 2026",
@@ -743,137 +880,6 @@
           "src": "/photos/sc-hall-tables.webp",
           "alt": "The hall between two sessions",
           "wide": false
-        }
-      ],
-      "published": true
-    },
-    {
-      "id": "ahmedabad-shopping-festival",
-      "title": "Ahmedabad Shopping Festival",
-      "place": "Ahmedabad, Gujarat",
-      "dates": "25 December 2026 to 17 January 2027",
-      "host": "",
-      "line": "A race and a photo booth, remade for a street full of shoppers.",
-      "text": "Families came for the shops, the lights and the music. We gave them two reasons to stop on the way. Both had run at Startup Conclave two weeks earlier, and both were changed for this crowd: new colours on the screens, and Ahmedabad’s own places in the pictures.",
-      "covers": [
-        {
-          "src": "/photos/asf-pedal-crowd.webp",
-          "alt": "A crowd around the Pedal Surge bikes at the festival",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-booth.webp",
-          "alt": "Visitors waiting for their picture at the photo booth",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-stage.webp",
-          "alt": "A singer on the festival stage in blue light",
-          "wide": false
-        }
-      ],
-      "activities": [
-        {
-          "id": "ai-photo-booth",
-          "title": "AI photo booth",
-          "line": "Stand here, and be at Kankaria Lake.",
-          "why": "People queue for a picture. While it is made, they learn something about their own city.",
-          "text": "",
-          "steps": [
-            {
-              "title": "Say cheese",
-              "text": "Choose a language and start.",
-              "frame": "kiosk",
-              "image": "/screens/asf-booth-start.webp",
-              "clip": ""
-            },
-            {
-              "title": "Choose a place",
-              "text": "Twenty places in Ahmedabad, on one map.",
-              "frame": "kiosk",
-              "image": "/screens/asf-booth-places.webp",
-              "clip": ""
-            },
-            {
-              "title": "Wait, and read",
-              "text": "The lake was finished in 1451. The screen tells you so while your picture is made.",
-              "frame": "photo",
-              "image": "/photos/asf-booth.webp",
-              "clip": ""
-            },
-            {
-              "title": "There you are",
-              "text": "Kankaria Lake, its little red train, and you. Scan the code and keep it.",
-              "frame": "photo",
-              "image": "/photos/asf-booth-done.webp",
-              "clip": ""
-            }
-          ],
-          "clip": "",
-          "image": "",
-          "facts": [],
-          "published": true,
-          "part": ""
-        },
-        {
-          "id": "pedal-surge",
-          "title": "Pedal Surge",
-          "line": "Two bikes, one race, a whole crowd watching.",
-          "why": "Nobody plans to ride a bike at a shopping festival. Then a friend dares them.",
-          "text": "",
-          "steps": [
-            {
-              "title": "Under the bandhani roof",
-              "text": "Two bikes, one screen, in the festival’s purple and orange.",
-              "frame": "photo",
-              "image": "/photos/asf-pedal.webp",
-              "clip": ""
-            },
-            {
-              "title": "A crowd of its own",
-              "text": "People film their friends, then take the next turn.",
-              "frame": "photo",
-              "image": "/photos/asf-pedal-crowd.webp",
-              "clip": ""
-            }
-          ],
-          "clip": "",
-          "image": "",
-          "facts": [],
-          "published": true,
-          "part": ""
-        }
-      ],
-      "gallery": [
-        {
-          "src": "/photos/asf-sign.webp",
-          "alt": "Our team at the Ahmedabad Shopping Festival sign",
-          "wide": true
-        },
-        {
-          "src": "/photos/asf-pedal.webp",
-          "alt": "The Pedal Surge stand under a bandhani roof",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-booth-done.webp",
-          "alt": "A finished picture on the photo booth screen",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-stage-wide.webp",
-          "alt": "A dancer on the festival stage",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-selfie.webp",
-          "alt": "Our team at the festival gate",
-          "wide": true
-        },
-        {
-          "src": "/photos/asf-team.webp",
-          "alt": "Our team in front of the Pedal Surge stand",
-          "wide": true
         }
       ],
       "published": true

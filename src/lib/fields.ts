@@ -99,34 +99,32 @@ export const sections: Record<Section, { label: string; item?: string; path: str
     label: 'Pages and contact',
     path: '/',
     fields: [
-      { key: 'heroTitle', label: 'First heading on the home page', type: 'text' },
-      { key: 'heroText', label: 'Text under it', type: 'area' },
       {
         key: 'chapters',
-        label: 'Services on the home page',
+        label: 'Story on the home page',
         type: 'list',
-        item: 'service',
+        item: 'moment',
         title: 'title',
-        hint: 'Change the words, reorder or remove services. Use each sample only once.',
+        hint: 'Change the words, reorder or remove moments. Keep at least two.',
         fields: [
           {
             key: 'id',
-            label: 'Sample beside the words',
+            label: 'What the three bars show',
             type: 'choice',
             options: [
-              { value: 'register', label: 'Registration form' },
-              { value: 'entry', label: 'Entry screen' },
-              { value: 'hall', label: 'Live question' },
-              { value: 'meetings', label: 'Meetings' },
-              { value: 'report', label: 'Report' }
+              { value: 'open', label: 'The logo, opening' },
+              { value: 'register', label: 'Windows: arrivals' },
+              { value: 'enter', label: 'Gates: the entrance' },
+              { value: 'play', label: 'Screens: games' },
+              { value: 'stage', label: 'One stage' },
+              { value: 'count', label: 'The count' },
+              { value: 'yours', label: 'The logo, closing' }
             ]
           },
           { key: 'title', label: 'Heading', type: 'text', required: true },
           { key: 'text', label: 'Text', type: 'area' }
         ]
       },
-      { key: 'gamesTitle', label: 'Games heading', type: 'text' },
-      { key: 'gamesText', label: 'Games text', type: 'area' },
       { key: 'eventsTitle', label: 'Events heading', type: 'text' },
       { key: 'softwareTitle', label: 'Software heading', type: 'text' },
       { key: 'softwareText', label: 'Software text', type: 'area' },

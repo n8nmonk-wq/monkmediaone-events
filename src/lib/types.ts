@@ -40,15 +40,11 @@ export type EventItem = {
   published: boolean
 }
 
-/** One service on the home page. The id picks the sample beside the words. */
-export type Chapter = { id: 'register' | 'entry' | 'hall' | 'meetings' | 'report'; title: string; text: string }
+/** One moment of the story on the home page. The id picks what the three bars become. */
+export type Chapter = { id: 'open' | 'register' | 'enter' | 'play' | 'stage' | 'count' | 'yours'; title: string; text: string }
 
 export type Page = {
-  heroTitle: string
-  heroText: string
   chapters: Chapter[]
-  gamesTitle: string
-  gamesText: string
   eventsTitle: string
   softwareTitle: string
   softwareText: string
