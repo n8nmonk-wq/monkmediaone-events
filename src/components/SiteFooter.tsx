@@ -1,0 +1,84 @@
+'use client'
+
+import { useRef } from 'react'
+
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+import { useEventName } from '@/lib/event-name'
+import type { Page } from '@/lib/types'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+export default function SiteFooter({ page }: { page: Page }) {
+  const root = useRef<HTMLElement>(null)
+  const path = usePathname()
+  const name = useEventName().trim()
+  const wa = `https://wa.me/${page.whatsapp}?text=${encodeURIComponent('Hi, we are organising an event.')}`
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const when = { trigger: '.foot-word', start: 'top bottom', end: 'bottom bottom', scrub: 0.4 }
+
+        gsap.from('.foot-word text', { yPercent: 45, stagger: 0.08, ease: 'power2.out', scrollTrigger: when })
+        gsap.from('.foot-word line', { strokeDashoffset: 1, stagger: 0.12, ease: 'power2.out', scrollTrigger: when })
+      })
+    },
+    { scope: root }
+  )
+
+  return (
+    <footer ref={root} className='foot'>
+      <div className='wrap foot-top'>
+        {/* The contact page has already asked. */}
+        {path !== '/contact' && (
+          <>
+            <h2>{name ? `Let’s plan ${name}.` : page.contactTitle}</h2>
+            <Link className='btn' href='/contact'>
+              Contact us
+            </Link>
+          </>
+        )}
+        <nav aria-label='Contact and social'>
+          <a href={wa}>WhatsApp</a>
+          <a href={`mailto:${page.email}`}>Email</a>
+          {page.instagram && <a href={page.instagram}>Instagram</a>}
+          {page.linkedin && <a href={page.linkedin}>LinkedIn</a>}
+          {page.youtube && <a href={page.youtube}>YouTube</a>}
+        </nav>
+      </div>
+      <nav className='wrap foot-end' aria-label='Footer'>
+        <Link href='/events'>Events</Link>
+        <Link href='/software'>Software</Link>
+        <Link href='/gallery'>Gallery</Link>
+        {page.sites.map(s => (
+          <a key={s.id} href={s.url}>
+            {s.title}
+          </a>
+        ))}
+        <a href='https://academy.monkmediaone.tech'>Academy</a>
+      </nav>
+      {/* The logo, as large as the page: three bars, then the name. */}
+      <svg className='foot-word' viewBox='0 0 1440 300' aria-hidden='true'>
+        <g>
+          <text x='227' y='290' textLength='400'>
+            MONK
+          </text>
+          <text x='668' y='290' textLength='430'>
+            MEDIA
+          </text>
+          <text x='1138' y='290' textLength='288'>
+            ONE
+          </text>
+        </g>
+        <line pathLength='1' x1='21' y1='288' x2='108' y2='198' stroke='#ffc24f' />
+        <line pathLength='1' x1='62' y1='288' x2='149' y2='198' stroke='#5572f9' />
+        <line pathLength='1' x1='101' y1='288' x2='188' y2='198' stroke='#fd605f' />
+      </svg>
+    </footer>
+  )
+}
