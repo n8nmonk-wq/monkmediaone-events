@@ -30,8 +30,8 @@ const spring = (k: number) => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2
 const SHAPES = [
   [872, 116, 430, 760, 46],
   [980, 300, 190, 660, 34],
-  [120, 56, 1296, 660, 40],
-  [566, 84, 910, 600, 40],
+  [120, 112, 1296, 604, 40],
+  [566, 112, 910, 580, 40],
   [1166, 92, 280, 106, 8]
 ]
 const MOVES = [GATE, GAME, LIVE, FILM.hall]
@@ -173,19 +173,22 @@ function hall(g: Draw, t: number, pics: Now['pics']) {
   const breathe = (i: number) => Math.sin(t * 2.1 + i * 2) * 3
   const walk = ease(span(t, 0.2, 2.4))
 
+  // Small and at the back, each in a free place. They leave as the guest needs the room.
   g.save()
-  // The big screen takes their place.
+  g.globalAlpha *= 1 - span(t, GATE - 0.1, GATE + 0.25)
+  pose(g, pics['hall-carry'], mix(130, 172, walk), 838, 300 + Math.abs(Math.sin(walk * 9)) * 5)
+  pose(g, pics['hall-guide'], 774, 834, 322 + breathe(1))
+  g.restore()
+  g.save()
   g.globalAlpha *= 1 - span(t, GAME + 0.1, GAME + 0.45)
-  pose(g, pics['hall-carry'], mix(210, 268, walk), 846, 372 + Math.abs(Math.sin(walk * 9)) * 6)
-  pose(g, pics['hall-guide'], 790, 838, 390 + breathe(1))
-  pose(g, pics['hall-guard'], 1376, 868, 430 + breathe(2))
+  pose(g, pics['hall-guard'], 1416, 838, 304 + breathe(2))
   g.restore()
 }
-/** The crowd comes to watch the game, and stays for the end. */
+/** The crowd comes to watch the game, and is gone when the numbers come. */
 function crowd(g: Draw, t: number, pic: HTMLImageElement) {
-  const k = spring(span(t, GAME + 0.35, GAME + 0.9))
+  const k = spring(span(t, GAME + 0.35, GAME + 0.9)) * (1 - ease(span(t, LIVE - 0.1, LIVE + 0.35)))
 
-  if (t < GAME + 0.35) return
+  if (t < GAME + 0.35 || k <= 0) return
   const joy = Math.exp(-Math.max(0, t - SAVE) * 0.9) * (t > SAVE ? 1 : 0)
   const w = 1180
 
@@ -322,8 +325,8 @@ function ball(g: Draw, t: number) {
   if (t < GAME + 0.7 || t > PARTY + 0.3) return
   const k = span(t, SHOT, SAVE)
   const away = span(t, PARTY - 0.1, PARTY + 0.3)
-  const x = mix(768, 1262, k ** 1.4) + away * 260
-  const y = mix(250, 330, k) - Math.sin(k * Math.PI) * 60 + 700 * away ** 2 - 120 * away
+  const x = mix(1030, 1262, k ** 1.4) + away * 260
+  const y = mix(290, 330, k) - Math.sin(k * Math.PI) * 60 + 700 * away ** 2 - 120 * away
   const wait = t < SHOT ? Math.abs(Math.sin((t - GAME - 0.7) * 7)) * 26 : 0
 
   if (away >= 1) return
@@ -350,9 +353,9 @@ function ball(g: Draw, t: number) {
 /** Every piece of the party ends as one guest on the floor plan. */
 const PARTS = Array.from({ length: 26 }, (_, i) => {
   const a = -Math.PI * (0.06 + 0.88 * ((i * 0.618) % 1))
-  const far = 260 + ((i * 97) % 210)
+  const far = 90 + ((i * 97) % 241)
 
-  return { a, far, color: [GOLD, CORAL, '#fff', GREEN, LILAC][i % 5], x: 1156 + ((i * 0.7549) % 1) * 200, y: 240 + ((i * 0.5698) % 1) * 146, turn: i * 1.7 }
+  return { a, far, color: [GOLD, CORAL, '#fff', GREEN, LILAC][i % 5], x: 1170 + ((i * 0.7549) % 1) * 200, y: 254 + ((i * 0.5698) % 1) * 146, turn: i * 1.7 }
 })
 function party(g: Draw, t: number) {
   if (t < PARTY || t > FILM.hall + 0.1) return
@@ -362,8 +365,8 @@ function party(g: Draw, t: number) {
     const out = ease(span(t, PARTY, PARTY + 0.6))
     const fall = Math.max(0, t - PARTY - 0.3)
     const k = glide(span(t, home + i * 0.012, home + 0.65 + i * 0.012))
-    const x = mix(768 + Math.cos(c.a) * c.far * 1.45 * out, c.x + (k === 1 ? 9 * Math.sin(t * 1.6 + i * 2) : 0), k)
-    const y = mix(430 + Math.sin(c.a) * c.far * out + Math.min(fall, 1.4) * 46, c.y + (k === 1 ? 7 * Math.sin(t * 1.9 + i) : 0), k)
+    const x = mix(768 + Math.cos(c.a) * c.far * 1.85 * out, c.x + (k === 1 ? 9 * Math.sin(t * 1.6 + i * 2) : 0), k)
+    const y = mix(476 + Math.sin(c.a) * c.far * out + Math.min(fall, 1.4) * 46, c.y + (k === 1 ? 7 * Math.sin(t * 1.9 + i) : 0), k)
     const [w, h] = [mix(30, 21, k), mix(17, 21, k)]
 
     g.save()
@@ -381,6 +384,8 @@ function live(g: Draw, t: number) {
   if (p < 0.45) return
   const k = ease(span(p, 0.45, 0.8))
 
+  g.save()
+  g.translate(14, 14)
   g.strokeStyle = '#fff'
   g.lineWidth = 9
   g.lineJoin = g.lineCap = 'round'
@@ -398,14 +403,15 @@ function live(g: Draw, t: number) {
   const at = (x: number) => 584 - 74 * x - 28 * Math.sin(x * 9)
 
   g.beginPath()
-  for (let i = 0; i <= 60 * reach; i++) g.lineTo(836 + (i / 60) * 588, at(i / 60))
+  for (let i = 0; i <= 60 * reach; i++) g.lineTo(836 + (i / 60) * 560, at(i / 60))
   g.stroke()
   if (reach > 0) {
     g.fillStyle = GREEN
     g.beginPath()
-    g.arc(836 + reach * 588, at(reach), 17, 0, 7)
+    g.arc(836 + reach * 560, at(reach), 17, 0, 7)
     g.fill()
   }
+  g.restore()
 }
 
 /** From the moment the drawing of the whole event appears only the screen is left, on its way to the wall. */
@@ -522,15 +528,15 @@ export function film({ g, t, pics }: Now, alone = false) {
     ball(g, t)
     shadow(g, 768, STAGE + 4, 430 - 150 * up)
     party(g, t)
-    pose(g, pics['guest-leap'], 768, STAGE - 16 - 120 * up, 760, p)
+    pose(g, pics['guest-leap'], 768, STAGE - 16 - 90 * up, 690, p)
     crowd(g, t, pics['hall-crowd'])
   } else if (!last) {
     const p = t - LIVE - 0.2
 
-    shadow(g, 400, FLOOR + 4, 700)
+    shadow(g, 446, FLOOR + 4, 700)
     party(g, t)
     crowd(g, t, pics['hall-crowd'])
-    pose(g, pics['organiser-live'], mix(330, 400, ease(span(p, 0, 0.45))), FLOOR, 715, p)
+    pose(g, pics['organiser-live'], mix(390, 446, ease(span(p, 0, 0.45))), FLOOR, 690, p)
   }
   g.restore()
 }

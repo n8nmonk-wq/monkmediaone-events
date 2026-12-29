@@ -26,6 +26,7 @@ export default function EventStory({ items, children }: { items: Activity[]; chi
   const [turn, setTurn] = useState(0)
   const [at, setAt] = useState<number | null>(null)
   const touch = useRef(0)
+  const stage = useRef<HTMLDivElement>(null)
   const i = Math.max(0, list.findIndex(a => a.id === id))
   const a = list[i]
   const view = a.views[n] ?? a.views[0]
@@ -35,6 +36,8 @@ export default function EventStory({ items, children }: { items: Activity[]; chi
     show([to, view])
     setTurn(0)
     history.replaceState(null, '', `#${to}`)
+    // On a phone the list is below the picture: bring the picture back into sight.
+    if (stage.current!.getBoundingClientRect().top < 60 && innerWidth < 900) stage.current!.scrollIntoView({ behavior: 'smooth' })
   }
   /** One view on or back; after the last view of an activity comes the next activity. */
   const beside = (d: 1 | -1): [string, number] => {
@@ -103,7 +106,7 @@ export default function EventStory({ items, children }: { items: Activity[]; chi
           )
         })}
       </nav>
-      <div className='made-show'>
+      <div className='made-show' ref={stage}>
         <div
           className='stage'
           onTouchStart={e => (touch.current = e.touches[0].clientX)}

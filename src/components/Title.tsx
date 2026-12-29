@@ -114,6 +114,8 @@ export default function Title({ text, strike, instead }: { text: string; strike?
       timer = window.setTimeout(go, wait)
     }
 
+    // Beside other words the place is as wide as the word in it.
+    swap?.querySelectorAll<HTMLElement>(':scope > span').forEach((w, i) => swap.style.setProperty(i ? '--new' : '--old', `${w.offsetWidth / parseFloat(getComputedStyle(w).fontSize)}em`))
     if (swap) go()
     el.addEventListener('pointerover', over)
     el.addEventListener('pointerleave', out)
