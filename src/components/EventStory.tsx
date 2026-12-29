@@ -11,6 +11,8 @@ const wide = (l: Step[]) => l.reduce((a, s) => a + SHAPE[s.frame], 0)
 
 /** Shares the pictures out over as few rows as keep them readable. Each row takes the full width by the shapes of its pictures, so nothing is cut and no gap is left. */
 function rows(steps: Step[]) {
+  // Of several full screens the first gets a row to itself, large enough to read.
+  if (steps.length > 2 && steps.every(s => s.frame === 'tv')) return [steps.slice(0, 1), steps.slice(1)]
   const n = Math.ceil(wide(steps) / 5.5)
   const each = Math.ceil(steps.length / n)
 

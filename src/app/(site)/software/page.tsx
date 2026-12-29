@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
-import Report from '@/components/Report'
+import Icon from '@/components/Icon'
+import Moving from '@/components/Moving'
 import { getContent } from '@/lib/store'
 
 export const metadata: Metadata = { title: 'Software', description: 'Sign-up, entry, guest experiences and reports for events, made by Monk Media One.' }
@@ -9,25 +10,25 @@ export default async function Software() {
   const { page } = await getContent()
 
   return (
-    <>
-      <Report title={page.softwareTitle} text={page.softwareText} items={page.software} />
-      <div className='wrap holds'>
-        {page.software
-          .filter(t => t.parts.length > 0)
-          .map(t => (
-            <section key={t.id} className='split'>
-              <h2>{t.title}</h2>
-              <ul>
-                {t.parts.map(p => (
-                  <li key={p.id}>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-      </div>
-    </>
+    <div className='wrap does'>
+      <h1>{page.softwareTitle.replaceAll('-', '-\u2060')}</h1>
+      {page.software.map((t, i) => (
+        <section key={t.id} className='split'>
+          <div className='does-say'>
+            <h2>{t.title}</h2>
+            <p className='lead'>{t.line}</p>
+            <ul>
+              {t.parts.map(p => (
+                <li key={p.id}>
+                  <Icon name={p.id} />
+                  {p.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Moving id={t.id} eager={i === 0} />
+        </section>
+      ))}
+    </div>
   )
 }

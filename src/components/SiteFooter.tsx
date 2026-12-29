@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import Icon from '@/components/Icon'
+import { GLYPHS } from '@/lib/glyphs'
 import type { Page } from '@/lib/types'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -54,7 +55,7 @@ export default function SiteFooter({ page }: { page: Page }) {
           ).map(
             ([icon, name, href]) =>
               href && (
-                <a key={icon} href={href} aria-label={name} title={name}>
+                <a key={icon} className='round' href={href} aria-label={name} title={name}>
                   <Icon name={icon} />
                 </a>
               )
@@ -67,10 +68,14 @@ export default function SiteFooter({ page }: { page: Page }) {
         <Link href='/gallery'>Gallery</Link>
         {page.sites.map(s => (
           <a key={s.id} href={s.url}>
+            <Icon name={s.id in GLYPHS ? s.id : 'out'} />
             {s.title}
           </a>
         ))}
-        <a href='https://academy.monkmediaone.tech'>Academy</a>
+        <a href='https://academy.monkmediaone.tech'>
+          <Icon name='academy' />
+          Academy
+        </a>
       </nav>
       {/* The logo, as large as the page: three bars, then the name. */}
       <svg className='foot-word' viewBox='0 188 1440 112' aria-hidden='true'>

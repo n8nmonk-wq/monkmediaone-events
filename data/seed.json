@@ -16,142 +16,120 @@
       {
         "id": "signup",
         "title": "Sign-up",
-        "line": "Your event’s website, form and passes. You see every sign-up as it happens.",
+        "line": "Guests register and get their pass.",
         "published": true,
         "parts": [
           {
             "id": "event-website",
-            "title": "Event website",
-            "text": "Programme, speakers, venue and sign-⁠up, designed for your event."
+            "title": "Event website"
           },
           {
             "id": "forms-that-change-with-the-guest",
-            "title": "Forms that change with the guest",
-            "text": "A student, a speaker and a sponsor each see only the questions meant for them."
+            "title": "Forms that change with the guest"
           },
           {
             "id": "approval",
-            "title": "Approval",
-            "text": "Choose which guests need a yes from you before they get a pass."
+            "title": "Approval"
           },
           {
             "id": "one-guest-list",
-            "title": "One guest list",
-            "text": "Sorted by kind of guest, with double sign-⁠ups marked."
+            "title": "One guest list"
           },
           {
             "id": "passes-and-badges",
-            "title": "Passes and badges",
-            "text": "Every guest gets a code. The desk finds the name and prints the badge."
+            "title": "Passes and badges"
           }
         ]
       },
       {
         "id": "entry",
         "title": "Entry",
-        "line": "Guests scan in at the door. Staff know at once who may enter.",
+        "line": "They scan it and walk in.",
         "published": true,
         "parts": [
           {
             "id": "scan-with-a-phone",
-            "title": "Scan with a phone",
-            "text": "Staff point a phone at the pass. No special machine is needed."
+            "title": "Scan with a phone"
           },
           {
             "id": "a-clear-yes-or-no",
-            "title": "A clear yes or no",
-            "text": "Green or red, with the guest’s name and what kind of guest it is."
+            "title": "A clear yes or no"
           },
           {
             "id": "areas",
-            "title": "Areas",
-            "text": "Decide who may enter the hall, the lounge or the backstage."
+            "title": "Areas"
           },
           {
             "id": "one-pass-one-entry",
-            "title": "One pass, one entry",
-            "text": "If a ticket has already been used, staff see when."
+            "title": "One pass, one entry"
           },
           {
             "id": "staff-accounts",
-            "title": "Staff accounts",
-            "text": "Each person signs in, so you know who was at which door."
+            "title": "Staff accounts"
           }
         ]
       },
       {
         "id": "join",
         "title": "Experiences",
-        "line": "Games, quizzes, photo booths and touch screens made for your event.",
+        "line": "They play, vote and take part.",
         "published": true,
         "parts": [
           {
             "id": "races",
-            "title": "Races",
-            "text": "Guests race each other on real bikes, with speed and power on the big screen."
+            "title": "Races"
           },
           {
             "id": "movement-games",
-            "title": "Movement games",
-            "text": "A camera follows the player. Nothing to hold and nothing to learn."
+            "title": "Movement games"
           },
           {
             "id": "3d-games",
-            "title": "3D games",
-            "text": "A story about your subject, with decisions that change how it ends."
+            "title": "3D games"
           },
           {
             "id": "live-quiz",
-            "title": "Live quiz",
-            "text": "The question is on stage, and every phone in the hall can answer."
+            "title": "Live quiz"
           },
           {
             "id": "ai-photo-booth",
-            "title": "AI photo booth",
-            "text": "Guests see themselves in a new place and take the picture home."
+            "title": "AI photo booth"
           },
           {
             "id": "walls-and-touch-screens",
-            "title": "Walls and touch screens",
-            "text": "Maps, exhibitors, books and lists that visitors explore by touch."
+            "title": "Walls and touch screens"
           },
           {
             "id": "meeting-booking",
-            "title": "Meeting booking",
-            "text": "Guests ask for a meeting, agree on a time and get a table."
+            "title": "Meeting booking"
           },
           {
             "id": "something-new",
-            "title": "Something new",
-            "text": "Tell us the idea. We design it and build it."
+            "title": "Something new"
           }
         ]
       },
       {
         "id": "report",
         "title": "Report",
-        "line": "Who came, when, and what they enjoyed. Live on the day, complete after it.",
+        "line": "You see it all as it happens.",
         "published": true,
         "parts": [
           {
             "id": "sign-ups-and-arrivals",
-            "title": "Sign-ups and arrivals",
-            "text": "How many signed up, how many came and when they arrived."
+            "title": "Sign-ups and arrivals"
           },
           {
             "id": "what-people-did",
-            "title": "What people did",
-            "text": "Players, answers, pictures and scores from every experience."
+            "title": "What people did"
           },
           {
             "id": "meetings",
-            "title": "Meetings",
-            "text": "How many were asked for, accepted and held, and who met whom."
+            "title": "Meetings"
           },
           {
             "id": "live-on-the-day",
-            "title": "Live on the day",
-            "text": "The same page while the event is running, for your team only."
+            "title": "Live on the day"
           }
         ]
       }
@@ -189,7 +167,6 @@
         "published": true
       }
     ],
-    "softwareText": "Sample figures for an event of 1,200 guests.",
     "stepsTitle": "How we work with you",
     "steps": [
       {
@@ -384,10 +361,10 @@
           "line": "Staff find a guest and print the badge.",
           "steps": [
             {
-              "title": "For desk staff only",
-              "text": "Each person on the desk signs in with their own account.",
-              "frame": "laptop",
-              "image": "/screens/desk-signin.webp",
+              "title": "The registration desk",
+              "text": "Find a guest, print the badge or replace a lost one. Names here are samples.",
+              "frame": "tv",
+              "image": "/screens/desk.webp",
               "clip": ""
             }
           ],
@@ -675,31 +652,24 @@
           "line": "Founders book meetings with mentors and investors.",
           "steps": [
             {
-              "title": "See your day",
-              "text": "Meetings, requests and tickets in one place.",
-              "frame": "laptop",
-              "image": "/screens/meetings.webp",
+              "title": "Find people to meet",
+              "text": "Search by name, sector or role, then book. Names here are samples.",
+              "frame": "tv",
+              "image": "/screens/b2b-people.webp",
               "clip": ""
             },
             {
-              "title": "Book a time",
-              "text": "Only the hours that are really free can be picked.",
-              "frame": "laptop",
-              "image": "/screens/meetings-book.webp",
+              "title": "Your day",
+              "text": "Meetings, requests and free hours in one place.",
+              "frame": "tv",
+              "image": "/screens/b2b-day.webp",
               "clip": ""
             },
             {
-              "title": "Bring the ticket",
-              "text": "Table, time and a code for the desk.",
-              "frame": "laptop",
-              "image": "/screens/ticket.webp",
-              "clip": ""
-            },
-            {
-              "title": "Check in at the desk",
-              "text": "A ticket works once. A second scan says when it was first used. Shown with sample guests.",
-              "frame": "laptop",
-              "image": "/screens/checkin.webp",
+              "title": "Request a meeting",
+              "text": "Choose in person or online, then a time that suits both.",
+              "frame": "tv",
+              "image": "/screens/b2b-request.webp",
               "clip": ""
             }
           ],
@@ -711,24 +681,24 @@
           "line": "Organisers follow every meeting request.",
           "steps": [
             {
-              "title": "The overview",
-              "text": "Who is active, what is confirmed and what needs attention. Shown with sample data.",
-              "frame": "laptop",
-              "image": "/screens/report-overview.webp",
+              "title": "Event overview",
+              "text": "Meetings booked, startups taking part and requests over time.",
+              "frame": "tv",
+              "image": "/screens/admin-overview.webp",
               "clip": ""
             },
             {
-              "title": "Request to meeting",
-              "text": "How many were asked, accepted and confirmed.",
-              "frame": "laptop",
-              "image": "/screens/report-funnel.webp",
+              "title": "Participants",
+              "text": "Everyone who can take part, with their role and status. Names here are samples.",
+              "frame": "tv",
+              "image": "/screens/admin-people.webp",
               "clip": ""
             },
             {
-              "title": "Who asked whom",
-              "text": "Startups, mentors and investors, and the pairs that met.",
-              "frame": "laptop",
-              "image": "/screens/report-network.webp",
+              "title": "Reports",
+              "text": "Fourteen reports, from the schedule to attendance.",
+              "frame": "tv",
+              "image": "/screens/admin-reports.webp",
               "clip": ""
             }
           ],

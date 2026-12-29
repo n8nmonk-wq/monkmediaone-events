@@ -79,9 +79,8 @@ export default function EnquiryForm({ title, whatsapp }: { title: string; whatsa
         <button className='btn' disabled={busy}>
           {busy ? 'Sending' : 'Send'}
         </button>
-        <a className='link' href={wa}>
+        <a className='round' href={wa} aria-label='Send on WhatsApp instead' title='Send on WhatsApp instead'>
           <Icon name='whatsapp' />
-          Send on WhatsApp instead
         </a>
         <p className='ask-error' role='alert'>
           {state?.error}

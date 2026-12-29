@@ -1,6 +1,11 @@
+import { createElement } from 'react'
+
+import { GLYPHS } from '@/lib/glyphs'
+
 /** Line icons on a 24 grid; the filled ones are the marks of the services themselves. */
 const LINE = {
   menu: 'M3.5 6.5h17M3.5 12h17M3.5 17.5h17',
+  tick: 'M5 12.5l4.5 4.5L19 7.5',
   close: 'M5.5 5.5l13 13M18.5 5.5l-13 13',
   left: 'M19.5 12h-15M11 5.5L4.5 12l6.5 6.5',
   right: 'M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5',
@@ -20,13 +25,30 @@ const FILL = {
     'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'
 }
 
-export default function Icon({ name }: { name: keyof typeof LINE | keyof typeof FILL }) {
+/** The map pin in its four colours, cut from one shape */
+const MAPS = [
+  ['M12 1.5a7.6 7.6 0 0 0-5.85 2.75l3.7 3.1A2.8 2.8 0 0 1 12 6.3z', '#ea4335'],
+  ['M12 1.5v4.8a2.8 2.8 0 0 1 2.15 4.6l4.9-4.15A7.6 7.6 0 0 0 12 1.5z', '#4285f4'],
+  ['M6.15 4.25A7.6 7.6 0 0 0 5.2 12.5l4.65-1.6a2.8 2.8 0 0 1 0-3.55z', '#fbbc04'],
+  ['M19.05 6.75l-4.9 4.15A2.8 2.8 0 0 1 9.85 10.9L5.2 12.5c1.3 2.7 4.5 4.6 5.7 9.1.3 1.2 1.9 1.2 2.2 0 1.6-6 6.5-7.2 6.5-12.5 0-.8-.2-1.6-.55-2.35z', '#34a853']
+]
+
+/** By name, or by the id of a part or website. An id without a picture of its own gets a tick. */
+export default function Icon({ name }: { name: string }) {
+  const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+
   return (
     <svg className='icon' viewBox='0 0 24 24' aria-hidden='true'>
-      {name in FILL ? (
+      {name === 'maps' ? (
+        <>
+          {MAPS.map(([d, color]) => (
+            <path key={color} d={d} fill={color} />
+          ))}
+        </>
+      ) : name in FILL ? (
         <path d={FILL[name as keyof typeof FILL]} fill='currentColor' />
       ) : (
-        <path d={LINE[name as keyof typeof LINE]} fill='none' stroke='currentColor' strokeWidth='1.75' strokeLinecap='round' strokeLinejoin='round' />
+        <g {...line}>{GLYPHS[name] ? GLYPHS[name].map(([tag, shape], i) => createElement(tag, { key: i, ...shape })) : <path d={LINE[name as keyof typeof LINE] ?? LINE.tick} />}</g>
       )}
     </svg>
   )

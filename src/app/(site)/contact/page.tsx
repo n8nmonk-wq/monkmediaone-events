@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import EnquiryForm from '@/components/EnquiryForm'
 import Icon from '@/components/Icon'
+import { GLYPHS } from '@/lib/glyphs'
 import { getContent } from '@/lib/store'
 
 export const metadata: Metadata = { title: 'Contact', description: 'Tell Monk Media One about your event, or visit our creative, tech and portfolio websites.' }
@@ -25,18 +26,11 @@ export default async function Contact() {
           </a>
         </div>
         <address>
-          <p>
-            <Icon name='pin' />
-            {page.address}
-          </p>
-          <p>
-            <Icon name='clock' />
-            {page.hours}
-          </p>
-          <a className='link' href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Monk Media One, ${page.address}`)}`}>
-            Open in Maps
-            <Icon name='out' />
+          <a className='round' aria-label='Open in Google Maps' title='Open in Google Maps' href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Monk Media One, ${page.address}`)}`}>
+            <Icon name='maps' />
           </a>
+          <p>{page.address}</p>
+          <p>{page.hours}</p>
         </address>
       </section>
       {page.sites.length > 0 && (
@@ -45,12 +39,11 @@ export default async function Contact() {
           <ul className='sites'>
             {page.sites.map(s => (
               <li key={s.id}>
-                <a href={s.url}>
+                <a href={s.url} aria-label={`${s.line}: ${s.title}`} title={s.title}>
                   <strong>{s.line}</strong>
                   <span>{s.text}</span>
-                  <span className='link'>
-                    {s.title}
-                    <Icon name='out' />
+                  <span className='round'>
+                    <Icon name={s.id in GLYPHS ? s.id : 'out'} />
                   </span>
                   <img src={s.image} alt='' loading='lazy' />
                 </a>

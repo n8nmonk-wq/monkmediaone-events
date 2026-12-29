@@ -14,7 +14,7 @@ export type Activity = {
 export type Photo = { src: string; alt: string; wide?: boolean; clip?: string }
 
 /** One part of an event that our software looks after. */
-export type Tool = { id: string; title: string; line: string; parts: Part[]; published: boolean }
+export type Tool = { id: string; title: string; line: string; parts: { id: string; title: string }[]; published: boolean }
 
 /** A heading with one sentence. */
 export type Part = { id: string; title: string; text: string }
@@ -41,7 +41,6 @@ export type Page = {
   homeText: string
   eventsTitle: string
   softwareTitle: string
-  softwareText: string
   software: Tool[]
   stepsTitle: string
   steps: Part[]

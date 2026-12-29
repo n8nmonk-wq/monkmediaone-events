@@ -92,19 +92,18 @@ export const sections: Record<Section, { label: string; item?: string; path: str
       { key: 'homeText', label: 'Home text', type: 'area', hint: 'One short line.' },
       { key: 'eventsTitle', label: 'Events heading', type: 'text' },
       { key: 'softwareTitle', label: 'Software heading', type: 'text' },
-      { key: 'softwareText', label: 'Note under the chart', type: 'text' },
       {
         key: 'software',
         label: 'Software page',
         type: 'list',
         item: 'part',
         title: 'title',
-        hint: 'The four steps of that page, in this order. Their names and lines can be changed; a fifth is not shown. The figures in the chart are a fixed sample.',
+        hint: 'The four steps of that page. Their names, lines and lists can be changed; the moving drawings are fixed, and a fifth step has none.',
         fields: [
           published,
           title,
           { key: 'line', label: 'What we do there, in one line', type: 'text' },
-          { key: 'parts', label: 'What it includes', type: 'list', item: 'part', title: 'title', hint: 'Listed under the chart.', fields: part }
+          { key: 'parts', label: 'What it includes', type: 'list', item: 'part', title: 'title', hint: 'A few words each. A new one gets a tick as its icon.', fields: [title] }
         ]
       },
       { key: 'stepsTitle', label: 'Heading over how we work', type: 'text' },
