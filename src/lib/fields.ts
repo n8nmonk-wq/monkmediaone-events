@@ -19,25 +19,23 @@ const photos = (key: string, label: string, hint?: string): Field => ({
   fields: [
     { key: 'src', label: 'Photo', type: 'image' },
     { key: 'alt', label: 'What the photo shows', type: 'text' },
-    { key: 'wide', label: 'Wide photo', type: 'toggle', hint: 'Takes two places in the gallery.' }
+    { key: 'clip', label: 'Clip', type: 'clip', hint: 'Optional. Address of a short silent MP4 that plays in place of the photo.' },
+    { key: 'wide', label: 'Wide photo', type: 'toggle', hint: 'For photos that are wider than they are tall.' }
   ]
 })
 
-/** A product or a service: what it is, why it matters and how it works. */
+/** Something we made for an event: what it is, and pictures of how it works. */
 const activity: Field[] = [
   published,
   title,
-  { key: 'part', label: 'Heading it is listed under', type: 'text', hint: 'For example Games. Leave empty when an event has only a few activities.' },
   { key: 'line', label: 'What it is', type: 'text' },
-  { key: 'why', label: 'Why it matters', type: 'area' },
-  { key: 'text', label: 'Longer description', type: 'area' },
   {
     key: 'steps',
     label: 'How it works, step by step',
     type: 'list',
     item: 'step',
     title: 'title',
-    hint: 'Two or three steps read best.',
+    hint: 'All pictures stand side by side on the event page, clips first.',
     fields: [
       { key: 'title', label: 'Step', type: 'text' },
       { key: 'text', label: 'What happens', type: 'area' },
@@ -60,6 +58,7 @@ const activity: Field[] = [
   {
     key: 'facts',
     label: 'Numbers',
+    hint: 'Shown under the pictures.',
     type: 'list',
     item: 'number',
     title: 'label',
@@ -81,9 +80,9 @@ export const sections: Record<Section, { label: string; item?: string; path: str
       { key: 'place', label: 'Place', type: 'text' },
       { key: 'dates', label: 'Dates', type: 'text' },
       { key: 'host', label: 'Hosted by', type: 'text' },
-      { key: 'line', label: 'One line', type: 'text' },
-      { key: 'text', label: 'Story', type: 'area' },
-      photos('covers', 'Cover photos', 'The first three are shown.'),
+      { key: 'line', label: 'One line', type: 'text', hint: 'Shown under the logo on Home.' },
+      { key: 'logo', label: 'Logo', type: 'image', hint: 'Shown on Home and at the top of the event pages. A PNG or WebP without a background looks best.' },
+      photos('covers', 'Cover photos', 'Shown first in the Gallery, and when someone shares the event’s link.'),
       {
         key: 'activities',
         label: 'Activities',
@@ -92,58 +91,29 @@ export const sections: Record<Section, { label: string; item?: string; path: str
         title: 'title',
         fields: activity
       },
-      photos('gallery', 'Gallery', 'Shown on the Gallery page after the cover photos. The event page shows the first six.')
+      photos('gallery', 'Gallery', 'Shown on the Gallery page with the cover photos.')
     ]
   },
   page: {
     label: 'Pages and contact',
     path: '/',
     fields: [
-      {
-        key: 'chapters',
-        label: 'Story on the home page',
-        type: 'list',
-        item: 'moment',
-        title: 'title',
-        hint: 'Change the words, reorder or remove moments. Keep at least two.',
-        fields: [
-          {
-            key: 'id',
-            label: 'What the three bars show',
-            type: 'choice',
-            options: [
-              { value: 'open', label: 'The logo, opening' },
-              { value: 'register', label: 'Windows: arrivals' },
-              { value: 'enter', label: 'Gates: the entrance' },
-              { value: 'play', label: 'Screens: games' },
-              { value: 'stage', label: 'One stage' },
-              { value: 'count', label: 'The count' },
-              { value: 'yours', label: 'The logo, closing' }
-            ]
-          },
-          { key: 'title', label: 'Heading', type: 'text', required: true },
-          { key: 'text', label: 'Text', type: 'area' }
-        ]
-      },
+      { key: 'homeTitle', label: 'Home heading', type: 'text', required: true },
+      { key: 'homeText', label: 'Home text', type: 'area', hint: 'One short line.' },
       { key: 'eventsTitle', label: 'Events heading', type: 'text' },
       { key: 'softwareTitle', label: 'Software heading', type: 'text' },
-      { key: 'softwareText', label: 'Software text', type: 'area' },
+      { key: 'softwareText', label: 'Note under the chart', type: 'text' },
       {
         key: 'software',
         label: 'Software page',
         type: 'list',
         item: 'part',
         title: 'title',
-        hint: 'Use pictures without a client’s name or logo. Those belong on the event’s own page.',
+        hint: 'The four steps of that page, in this order. Their names and lines can be changed; a fifth is not shown. The figures in the chart are a fixed sample.',
         fields: [
           published,
           title,
-          { key: 'line', label: 'What it does, in one line', type: 'text' },
-          { key: 'text', label: 'Description', type: 'area' },
-          { key: 'points', label: 'Details', type: 'area', hint: 'One on each line. Three read best.' },
-          { key: 'image', label: 'Picture', type: 'image' },
-          { key: 'alt', label: 'What the picture shows', type: 'text' },
-          { key: 'tall', label: 'Upright picture', type: 'toggle', hint: 'Stands beside the words instead of above them.' }
+          { key: 'line', label: 'What we do there, in one line', type: 'text' }
         ]
       },
       { key: 'galleryTitle', label: 'Gallery heading', type: 'text' },

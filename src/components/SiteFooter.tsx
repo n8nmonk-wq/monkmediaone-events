@@ -8,7 +8,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { useEventName } from '@/lib/event-name'
 import type { Page } from '@/lib/types'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -16,7 +15,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 export default function SiteFooter({ page }: { page: Page }) {
   const root = useRef<HTMLElement>(null)
   const path = usePathname()
-  const name = useEventName().trim()
   const wa = `https://wa.me/${page.whatsapp}?text=${encodeURIComponent('Hi, we are organising an event.')}`
 
   useGSAP(
@@ -37,7 +35,7 @@ export default function SiteFooter({ page }: { page: Page }) {
         {/* The contact page has already asked. */}
         {path !== '/contact' && (
           <>
-            <h2>{name ? `Let’s plan ${name}.` : page.contactTitle}</h2>
+            <h2>{page.contactTitle}</h2>
             <Link className='btn' href='/contact'>
               Contact us
             </Link>

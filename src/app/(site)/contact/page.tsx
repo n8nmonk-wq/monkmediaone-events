@@ -10,10 +10,20 @@ export default async function Contact() {
 
   return (
     <>
-      <section className='wrap top ask'>
-        <h1>{page.contactTitle}</h1>
-        <p className='lead'>{page.contactText}</p>
-        <EnquiryForm whatsapp={page.whatsapp} needs={page.software.map(t => t.title)} />
+      <EnquiryForm title={page.contactTitle} whatsapp={page.whatsapp} />
+      <section className='wrap block direct'>
+        <div className='direct-ways'>
+          {page.contactText && <p className='lead'>{page.contactText}</p>}
+          <a href={`tel:${page.phone.replace(/[^+\d]/g, '')}`}>{page.phone}</a>
+          <a href={`mailto:${page.email}`}>{page.email}</a>
+        </div>
+        <address>
+          <p>{page.address}</p>
+          <p>{page.hours}</p>
+          <a className='link' href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Monk Media One, ${page.address}`)}`}>
+            Open in Maps
+          </a>
+        </address>
       </section>
       {page.sites.length > 0 && (
         <section className='wrap block'>
@@ -22,40 +32,16 @@ export default async function Contact() {
             {page.sites.map(s => (
               <li key={s.id}>
                 <a href={s.url}>
-                  <span className='site-pic'>
-                    <img src={s.image} alt='' loading='lazy' />
-                  </span>
                   <strong>{s.line}</strong>
                   <span>{s.text}</span>
                   <span className='link'>{s.title}</span>
+                  <img src={s.image} alt='' loading='lazy' />
                 </a>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <section className='wrap block office'>
-        <h2>Come and see us</h2>
-        <address>
-          <p>{page.address}</p>
-          <p>{page.hours}</p>
-          <a className='link' href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Monk Media One, ${page.address}`)}`}>
-            Open in Maps
-          </a>
-        </address>
-        <address>
-          <p>
-            <a className='link' href={`tel:${page.phone.replace(/[^+\d]/g, '')}`}>
-              {page.phone}
-            </a>
-          </p>
-          <p>
-            <a className='link' href={`mailto:${page.email}`}>
-              {page.email}
-            </a>
-          </p>
-        </address>
-      </section>
     </>
   )
 }

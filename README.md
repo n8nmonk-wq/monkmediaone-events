@@ -11,9 +11,11 @@ Everything shown on the site is edited at `/admin` (sign in at `/admin-login`).
 - On Vercel, set the values listed in `.env.example`. The three tables, `events_content`, `events_media` and `events_enquiries`, are created when first needed.
 - Public pages are static. Saving in the admin rebuilds them, so visits do not use the database.
 - Photos are uploaded in the admin. Clips are given by address: put the MP4 in `public/clips` or on a video host.
-- The home page is one story told by the three bars of the logo (`src/components/Story.tsx`): windows, gates, screens, a stage, a count, and the logo again. Use only pictures without a client's name there. Its words are edited under Pages and contact. The events follow, newest first.
-- The Software page shows one job per section with one still from real footage. A client's own screens, names and numbers appear only under that client's event.
-- The Gallery is made from each event's cover and gallery photos. Mark a photo as wide to give it two places. `media/stills.py` takes stills from the event footage and `media/gallery.py` sizes them.
+- One idea runs through the site: an event drawn in greys, with only our software in colour. Keep the brand colours to small highlights; no coloured bands, backgrounds or full screens.
+- The coloured drawings are in `media/scene`. `python media/scene.py` makes the grey pictures and the see-through colour layers in `public/scene`; the outline of each of our screens is listed in that script. What moves, and what each piece on Home is called, is in `src/lib/pictures.ts`. Visitors who prefer less motion get the still pictures.
+- The Software page tells one event of 1,200 guests by its figures (`src/components/Report.tsx`): sign-ups, arrivals, what people took part in, and all of it together as the report. The figures are a fixed sample and say so on the page. Nothing from any client belongs there.
+- An event page shows the names of what we made beside the pictures of the chosen one (`src/components/Stage.tsx`), clips first.
+- The Gallery is a set of columns with uneven heights (`src/components/Pins.tsx`) that can be narrowed down to one event. Check who and what a picture shows before naming it.
+- Home shows each event by its logo and one line. Events opens on the event with the most activities, with the logos on top to change between them (`src/components/EventView.tsx`). Photos are only in the Gallery, and no drawing is used twice. The festival’s logo was rebuilt from the booth’s screen (`media/asf_logo.py`); upload the original in the admin when it is available.
 - The Contact form saves to `events_enquiries`, or to `data/enquiries.json` without a database. Read them at `/admin/enquiries`. No email is sent.
 - Reels are not shown on the site. The films and how they were made are in `media/reels` and `media/motion`.
-- The three bars are always equally wide, on the ribbon and in the footer. On phones each scene of an event page is one sheet of colour (`data-tone`).

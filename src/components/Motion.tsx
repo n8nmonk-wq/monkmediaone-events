@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Smooth scrolling for the public site, and the three bars of the logo that carry a visitor from one page to the next. */
+/** Smooth scrolling for the public site, and a white sheet with the small mark on it between one page and the next. */
 export default function Motion() {
   const path = usePathname()
   const router = useRouter()
@@ -39,14 +39,14 @@ export default function Motion() {
 
   useEffect(() => {
     const box = curtain.current!
-    const bars = [...box.querySelectorAll('i')]
+    const bars = box.querySelectorAll('line')
     let stuck: ReturnType<typeof setTimeout>
 
     reveal.current = () => {
       if (!covered.current) return
       covered.current = false
       clearTimeout(stuck)
-      gsap.to(bars, { yPercent: -102, duration: 0.75, stagger: 0.075, ease: 'power3.inOut', overwrite: true, onComplete: () => void gsap.set(box, { visibility: 'hidden' }) })
+      gsap.to(box, { yPercent: -101, duration: 0.6, ease: 'power3.inOut', overwrite: true, onComplete: () => void gsap.set(box, { visibility: 'hidden' }) })
     }
 
     const go = (e: MouseEvent) => {
@@ -61,9 +61,9 @@ export default function Motion() {
 
       router.prefetch(to)
       gsap.set(box, { visibility: 'visible' })
-      gsap.fromTo(bars, { yPercent: 102 }, { yPercent: 0, duration: 0.7, stagger: 0.075, ease: 'power3.inOut', overwrite: true })
-      // The last bar has closed the screen by now, though it is still settling.
-      gsap.delayedCall(0.66, () => router.push(to))
+      gsap.fromTo(box, { yPercent: 101 }, { yPercent: 0, duration: 0.45, ease: 'power3.inOut', overwrite: true })
+      gsap.fromTo(bars, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, delay: 0.25, stagger: 0.08, ease: 'power2.out', overwrite: true })
+      gsap.delayedCall(0.46, () => router.push(to))
       // Never leave anyone behind a closed curtain.
       stuck = setTimeout(() => reveal.current(), 6000)
     }
@@ -92,11 +92,11 @@ export default function Motion() {
 
   return (
     <div ref={curtain} className='curtain' aria-hidden='true'>
-      <div>
-        <i />
-        <i />
-        <i />
-      </div>
+      <svg viewBox='0 0 150 75'>
+        <line pathLength='1' x1='10' y1='65' x2='60' y2='10' stroke='#ffc24f' />
+        <line pathLength='1' x1='47' y1='65' x2='97' y2='10' stroke='#5572f9' />
+        <line pathLength='1' x1='84' y1='65' x2='134' y2='10' stroke='#fd605f' />
+      </svg>
     </div>
   )
 }

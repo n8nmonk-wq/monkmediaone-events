@@ -1,46 +1,18 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
-import Gallery from '@/components/Gallery'
+import Pins from '@/components/Pins'
+import { eventPhotos } from '@/lib/photos'
 import { getContent } from '@/lib/store'
 
-export const metadata: Metadata = { title: 'Gallery', description: 'Photos from the events Monk Media One has worked on, event by event.' }
+export const metadata: Metadata = { title: 'Gallery', description: 'Photos and clips from the events Monk Media One has worked on.' }
 
 export default async function GalleryPage() {
   const { events, page } = await getContent()
-  const shown = events
-    .map(e => ({ e, photos: [...e.covers, ...e.gallery].filter((p, i, all) => p.src && all.findIndex(q => q.src === p.src) === i) }))
-    .filter(x => x.photos.length > 0)
+  // Events are mixed, each spread evenly over the page.
+  const photos = events
+    .flatMap(e => eventPhotos(e).map((p, i, all) => ({ p, at: (i + 0.5) / all.length })))
+    .sort((a, b) => a.at - b.at)
+    .map(x => x.p)
 
-  return (
-    <>
-      <header className='wrap top page-head'>
-        <h1>{page.galleryTitle}</h1>
-        {shown.length > 1 && (
-          <nav className='jump' aria-label='Events in the gallery'>
-            {shown.map(({ e, photos }) => (
-              <a key={e.id} href={`#${e.id}`}>
-                <strong>{e.title}</strong>
-                <span>{photos.length} photos</span>
-              </a>
-            ))}
-          </nav>
-        )}
-      </header>
-      {shown.map(({ e, photos }) => (
-        <section key={e.id} id={e.id} className='wrap album'>
-          <header>
-            <h2>{e.title}</h2>
-            <p>{[e.place, e.dates].filter(Boolean).join(', ')}</p>
-            {e.activities.length > 0 && (
-              <Link className='link' href={`/events/${e.id}`}>
-                What we made for it
-              </Link>
-            )}
-          </header>
-          <Gallery photos={photos} className='wall' />
-        </section>
-      ))}
-    </>
-  )
+  return <Pins title={page.galleryTitle} albums={events.filter(e => eventPhotos(e).length).map(e => ({ id: e.id, title: e.title }))} photos={photos} />
 }

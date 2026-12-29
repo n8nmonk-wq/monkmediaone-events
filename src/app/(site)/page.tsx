@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import Story from '@/components/Story'
+import Opening from '@/components/Opening'
 import { getContent } from '@/lib/store'
 
 export default async function Home() {
@@ -8,26 +8,23 @@ export default async function Home() {
 
   return (
     <>
-      <Story chapters={page.chapters} />
+      <Opening title={page.homeTitle} text={page.homeText} />
       {events.length > 0 && (
-        <section className='wrap cases'>
+        <section className='wrap shown'>
           <h2>{page.eventsTitle}</h2>
           <ul>
-            {events.map(e => {
-              const cover = [...e.covers, ...e.gallery].find(c => c.wide) ?? e.covers[0]
-
-              return (
-                <li key={e.id}>
-                  <Link href={`/events/${e.id}`}>
-                    <span className='case-pic'>{cover && <img src={cover.src} alt={cover.alt} loading='lazy' />}</span>
-                    <h3>{e.title}</h3>
-                    <p>
-                      {e.place}, {e.dates}
-                    </p>
-                  </Link>
-                </li>
-              )
-            })}
+            {events.map(e => (
+              <li key={e.id}>
+                <Link href={e.activities.length ? `/events/${e.id}` : '/events'}>
+                  <h3>{e.logo ? <img src={e.logo} alt={e.title} loading='lazy' /> : e.title}</h3>
+                  <p className='lead'>{e.line}</p>
+                  <p>
+                    {e.place}, {e.dates}
+                  </p>
+                  <span className='link'>See what we made</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
       )}

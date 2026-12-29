@@ -1,11 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { EventIndex } from '@/components/EventRows'
-import Gallery from '@/components/Gallery'
-import Scene from '@/components/Scene'
-import Thread from '@/components/Thread'
+import EventView from '@/components/EventView'
 import { getContent } from '@/lib/store'
 
 type Props = { params: Promise<{ id: string }> }
@@ -31,56 +27,5 @@ export default async function EventPage({ params }: Props) {
 
   if (!e) notFound()
 
-  return (
-    <article>
-      <header className='wrap top event-head'>
-        <h1>{e.title}</h1>
-        <p className='lead'>{e.line}</p>
-      </header>
-      <section className='wrap ran'>
-        <h2>What we made for it</h2>
-        <EventIndex event={e} />
-      </section>
-      <div className='wrap trio trio-tall'>
-        {e.covers.slice(0, 3).map(c => (
-          <img key={c.src} src={c.src} alt={c.alt} />
-        ))}
-      </div>
-      <section className='wrap brief'>
-        <p>{e.text}</p>
-        <dl>
-          <dt>Where</dt>
-          <dd>{e.place}</dd>
-          <dt>When</dt>
-          <dd>{e.dates}</dd>
-          {e.host && (
-            <>
-              <dt>Hosted by</dt>
-              <dd>{e.host}</dd>
-            </>
-          )}
-        </dl>
-      </section>
-
-      <Thread>
-        {e.activities.map((a, i) => (
-          <Scene key={a.id} id={a.id} item={a} tone={i % 3} flip={i % 2 === 1} />
-        ))}
-      </Thread>
-
-      {e.gallery.length > 0 && (
-        <section className='block'>
-          <div className='wrap'>
-            <h2>On the day</h2>
-          </div>
-          <Gallery photos={e.gallery.slice(0, 6)} />
-          <div className='wrap'>
-            <Link className='link' href={`/gallery#${e.id}`}>
-              All photos from {e.title}
-            </Link>
-          </div>
-        </section>
-      )}
-    </article>
-  )
+  return <EventView event={e} all={(await getContent()).events.filter(o => o.activities.length)} />
 }

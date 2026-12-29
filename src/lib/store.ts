@@ -66,10 +66,12 @@ export const getContent = cache(async (): Promise<Content> => {
   const all = await getAll()
   // A page saved before a field existed still gets that field from the seed.
   const page = { ...(seed.page as unknown as Page), ...all.page }
+  // A software list saved for an earlier version of that page does not fit this one; then the seed's own is shown.
+  const software = page.software?.some(t => t.id === 'signup') ? page.software : (seed.page as unknown as Page).software
   const live = <T extends { published: boolean }>(items: T[]) => items.filter(i => i.published)
 
   return {
-    page: { ...page, software: live(page.software ?? []), sites: live(page.sites ?? []) },
+    page: { ...page, software: live(software), sites: live(page.sites ?? []) },
     events: live(all.events).map(e => ({ ...e, activities: live(e.activities) }))
   }
 })

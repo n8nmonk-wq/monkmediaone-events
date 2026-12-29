@@ -1,125 +1,47 @@
 {
   "page": {
-    "chapters": [
-      {
-        "id": "open",
-        "title": "From registration to experiences, we’ll do it.",
-        "text": "We build and run the software, games and screens behind your event."
-      },
-      {
-        "id": "register",
-        "title": "They sign up.",
-        "text": "Every kind of guest gets the right form, and you decide who needs approval."
-      },
-      {
-        "id": "enter",
-        "title": "They walk in.",
-        "text": "One scan at the gate. The right door opens, and the count goes up by one."
-      },
-      {
-        "id": "play",
-        "title": "They play.",
-        "text": "Races, body-controlled games, photo booths. If it doesn’t exist yet, we build it for you."
-      },
-      {
-        "id": "stage",
-        "title": "They feel part of it.",
-        "text": "Questions and quizzes reach every phone in the crowd and come back on the big screen."
-      },
-      {
-        "id": "count",
-        "title": "You see it all.",
-        "text": "Everyone who signed up, came in and took part, on one dashboard."
-      },
-      {
-        "id": "yours",
-        "title": "What kind of event do you want?",
-        "text": "Tell us the idea. We’ll do it."
-      }
-    ],
-    "eventsTitle": "Events we’ve worked on.",
+    "homeTitle": "We build the software your event runs on.",
+    "homeText": "Registration, games and live reports. Everything in colour is ours.",
+    "eventsTitle": "Events we’ve worked on",
     "contactTitle": "Tell us about your event.",
-    "contactText": "Fill in the blanks. It goes straight to our team.",
+    "contactText": "",
     "phone": "+91 88668 19349",
     "whatsapp": "918866819349",
     "email": "hello@monkmediaone.com",
     "instagram": "https://instagram.com/monkmediaone",
     "linkedin": "https://linkedin.com/company/monk-media-one",
     "youtube": "https://youtube.com/@monkmediaone9918",
-    "softwareTitle": "The software behind the day.",
-    "softwareText": "Registration, entry, the hall and the report all work from it, so nobody types a name twice.",
+    "softwareTitle": "From the first sign-up to the final report",
     "software": [
       {
-        "id": "registration",
-        "title": "Registration",
-        "line": "A form that changes with the guest.",
-        "text": "A student, a speaker and a journalist should not fill in the same form. Each one sees only the questions meant for them, and you approve the ones who need approving.",
-        "points": "A form for each kind of guest\nApproval where you want it\nSeat and entrance set by category",
-        "image": "/software/registration.webp",
-        "alt": "Visitors arriving in the lobby of an event",
-        "published": true,
-        "tall": false
+        "id": "signup",
+        "title": "Sign-up",
+        "line": "Your event’s website, form and passes. You see every sign-up as it happens.",
+        "published": true
       },
       {
         "id": "entry",
-        "title": "Passes and entry",
-        "line": "The pass opens the right door.",
-        "text": "The colour tells your team who is walking in. One scan checks the pass, greets the guest and lets the right desk know they are here.",
-        "points": "Printed or on the phone\nEvery entrance on one count\nA pass works once",
-        "image": "/software/entry.webp",
-        "alt": "Visitors passing the entrance gates along a red carpet",
-        "published": true,
-        "tall": true
+        "title": "Entry",
+        "line": "Guests scan in at the door. Staff know at once who may enter.",
+        "published": true
       },
       {
-        "id": "hall",
-        "title": "Questions, quizzes and feedback",
-        "line": "The hall talks back.",
-        "text": "People ask from their seats. Your moderator reads first, then chooses what goes on the big screen.",
-        "points": "Questions checked before they show\nQuizzes between sessions\nFeedback before people leave",
-        "image": "/software/hall.webp",
-        "alt": "A host running a live quiz from a phone while the hall answers",
-        "published": true,
-        "tall": false
+        "id": "join",
+        "title": "Experiences",
+        "line": "Games, quizzes, photo booths and touch screens made for your event.",
+        "published": true
       },
       {
-        "id": "meetings",
-        "title": "Meetings",
-        "line": "The right two people, at one table.",
-        "text": "Guests say who they would like to meet. When both agree, they get a time, a table and a way to find it.",
-        "points": "Both sides say yes first\nTables given out without clashes\nThe next meeting on the phone",
-        "image": "/software/meetings.webp",
-        "alt": "Guests talking around a table between sessions",
-        "published": true,
-        "tall": false
-      },
-      {
-        "id": "custom",
-        "title": "Made for one event",
-        "line": "If it does not exist yet, we build it.",
-        "text": "A hall map in two languages, a game for the lobby, a screen for your sponsor. Tell us the idea and we make it for your day.",
-        "points": "Screens, kiosks and games\nIn your colours and languages\nOur team beside it on the day",
-        "image": "/software/custom.webp",
-        "alt": "A crowd around our bike race game",
-        "published": true,
-        "tall": true
-      },
-      {
-        "id": "dashboard",
-        "title": "One dashboard",
-        "line": "Everything above, on one page.",
-        "text": "See who is in, which hall is full and what needs someone now. When the doors close, the same page becomes your report.",
-        "points": "Live from the first scan\nEvery kind of guest counted\nA report the same evening",
-        "image": "/software/dashboard.webp",
-        "alt": "Our laptops at the back of the hall",
-        "published": true,
-        "tall": false
+        "id": "report",
+        "title": "Report",
+        "line": "Who came, when, and what they enjoyed. Live on the day, complete after it.",
+        "published": true
       }
     ],
     "galleryTitle": "Gallery",
     "address": "1239, Sun Gravitas, Shyamal Cross Road, Ahmedabad, Gujarat 380015",
     "hours": "Monday to Saturday, 10 am to 7 pm",
-    "sitesTitle": "Three more sides of Monk Media One",
+    "sitesTitle": "Our other websites",
     "sites": [
       {
         "id": "com",
@@ -148,7 +70,8 @@
         "image": "/sites/in.webp",
         "published": true
       }
-    ]
+    ],
+    "softwareText": "Sample figures for an event of 1,200 guests."
   },
   "events": [
     {
@@ -157,22 +80,16 @@
       "place": "Ahmedabad, Gujarat",
       "dates": "25 December 2026 to 17 January 2027",
       "host": "",
-      "line": "A race and a photo booth, remade for a street full of shoppers.",
-      "text": "Families came for the shops, the lights and the music. We gave them two reasons to stop on the way. Both had run at Startup Conclave two weeks earlier, and both were changed for this crowd: new colours on the screens, and Ahmedabad’s own places in the pictures.",
+      "line": "A photo booth and a bike race for festival visitors.",
       "covers": [
         {
+          "src": "/photos/asf-lights.webp",
+          "alt": "Lights and lanterns over the festival entrance",
+          "wide": true
+        },
+        {
           "src": "/photos/asf-pedal-crowd.webp",
-          "alt": "A crowd around the Pedal Surge bikes at the festival",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-booth.webp",
-          "alt": "Visitors waiting for their picture at the photo booth",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-stage.webp",
-          "alt": "A singer on the festival stage in blue light",
+          "alt": "A crowd around the Pedal Surge bikes",
           "wide": false
         }
       ],
@@ -180,12 +97,10 @@
         {
           "id": "ai-photo-booth",
           "title": "AI photo booth",
-          "line": "Stand here, and be at Kankaria Lake.",
-          "why": "People queue for a picture. While it is made, they learn something about their own city.",
-          "text": "",
+          "line": "Takes your photo and places you at a landmark in Ahmedabad.",
           "steps": [
             {
-              "title": "Say cheese",
+              "title": "Start",
               "text": "Choose a language and start.",
               "frame": "kiosk",
               "image": "/screens/asf-booth-start.webp",
@@ -199,60 +114,52 @@
               "clip": ""
             },
             {
-              "title": "Wait, and read",
+              "title": "Learn while you wait",
               "text": "The lake was finished in 1451. The screen tells you so while your picture is made.",
               "frame": "photo",
               "image": "/photos/asf-booth.webp",
               "clip": ""
             },
             {
-              "title": "There you are",
+              "title": "Your picture",
               "text": "Kankaria Lake, its little red train, and you. Scan the code and keep it.",
               "frame": "photo",
-              "image": "/photos/asf-booth-done.webp",
+              "image": "/photos/asf-booth-screen.webp",
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
-          "published": true,
-          "part": ""
+          "published": true
         },
         {
           "id": "pedal-surge",
           "title": "Pedal Surge",
-          "line": "Two bikes, one race, a whole crowd watching.",
-          "why": "Nobody plans to ride a bike at a shopping festival. Then a friend dares them.",
-          "text": "",
+          "line": "Two people race each other on real bikes.",
           "steps": [
             {
-              "title": "Under the bandhani roof",
+              "title": "The race stand",
               "text": "Two bikes, one screen, in the festival’s purple and orange.",
               "frame": "photo",
               "image": "/photos/asf-pedal.webp",
               "clip": ""
             },
             {
-              "title": "A crowd of its own",
+              "title": "Visitors at the stand",
               "text": "People film their friends, then take the next turn.",
               "frame": "photo",
               "image": "/photos/asf-pedal-crowd.webp",
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
-          "published": true,
-          "part": ""
+          "published": true
         }
       ],
       "gallery": [
         {
-          "src": "/photos/asf-sign.webp",
-          "alt": "Our team at the Ahmedabad Shopping Festival sign",
-          "wide": true
+          "src": "/photos/asf-booth.webp",
+          "alt": "Visitors at the photo booth",
+          "wide": false
         },
         {
           "src": "/photos/asf-pedal.webp",
@@ -260,27 +167,23 @@
           "wide": false
         },
         {
-          "src": "/photos/asf-booth-done.webp",
+          "src": "/photos/asf-booth-screen.webp",
           "alt": "A finished picture on the photo booth screen",
           "wide": false
         },
         {
-          "src": "/photos/asf-stage-wide.webp",
-          "alt": "A dancer on the festival stage",
-          "wide": false
-        },
-        {
-          "src": "/photos/asf-selfie.webp",
-          "alt": "Our team at the festival gate",
+          "src": "/photos/asf-sign.webp",
+          "alt": "Our team at the festival",
           "wide": true
         },
         {
-          "src": "/photos/asf-team.webp",
-          "alt": "Our team in front of the Pedal Surge stand",
+          "src": "/photos/asf-evening.webp",
+          "alt": "Lanterns over the festival in the evening",
           "wide": true
         }
       ],
-      "published": true
+      "published": true,
+      "logo": "/brand/asf-logo.webp"
     },
     {
       "id": "startup-conclave-2026",
@@ -288,8 +191,7 @@
       "place": "Mahatma Mandir, Gandhinagar",
       "dates": "10 and 11 December 2026",
       "host": "SSIP, i-Hub Gujarat, GKS and the Education Department, Government of Gujarat",
-      "line": "Fourteen things we made, two days, one venue.",
-      "text": "Startup Conclave brought founders, students and investors to Mahatma Mandir for the Seva First Innovation Challenge. They needed to get in, find each other, and have something to do between sessions. We made the software for all of it.",
+      "line": "Registration, games, a live quiz and meeting booking for a two-day startup event.",
       "covers": [
         {
           "src": "/photos/venue-outside.webp",
@@ -311,9 +213,7 @@
         {
           "id": "registration",
           "title": "Website and registration",
-          "line": "One place to read about it and sign up.",
-          "why": "Founders, investors, mentors and government teams each came through the same door, already sorted.",
-          "text": "",
+          "line": "The event website and sign-up form.",
           "steps": [
             {
               "title": "The event website",
@@ -337,19 +237,13 @@
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
-          "published": true,
-          "part": "Getting in"
+          "published": true
         },
         {
           "id": "registration-desk",
-          "part": "Getting in",
           "title": "Registration desk",
-          "line": "Find a guest, print the badge.",
-          "why": "Somebody always arrives without signing up. The desk adds them on the spot and prints a badge like everyone else’s.",
-          "text": "",
+          "line": "Staff find a guest and print the badge.",
           "steps": [
             {
               "title": "For desk staff only",
@@ -359,18 +253,13 @@
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
           "published": true
         },
         {
           "id": "gate-security",
-          "part": "Getting in",
           "title": "Gate security",
-          "line": "Scan a pass. Green or red.",
-          "why": "A guard should not have to read a badge and decide. The screen fills with the answer.",
-          "text": "",
+          "line": "Guards scan each pass at the door.",
           "steps": [
             {
               "title": "Scan",
@@ -394,18 +283,13 @@
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
           "published": true
         },
         {
           "id": "pedal-surge",
           "title": "Pedal Surge",
-          "line": "Two bikes, one race on the big screen.",
-          "text": "Race software for two real bicycles. Visitors join from their own phones, the bikes send every pedal stroke to the screen, and the leaderboard remembers the best ride.",
-          "clip": "/clips/pedal.mp4",
-          "image": "/photos/pedal-rider.webp",
+          "line": "Two people race each other on real bikes.",
           "facts": [
             {
               "value": "210",
@@ -421,7 +305,6 @@
             }
           ],
           "published": true,
-          "why": "People walk past a stand. They stop for a race between two friends, and then they want a turn.",
           "steps": [
             {
               "title": "Scan and join",
@@ -444,19 +327,14 @@
               "image": "/screens/race.webp",
               "clip": "/screens/race.mp4"
             }
-          ],
-          "part": "Games"
+          ]
         },
         {
           "id": "phygital-arena",
           "title": "Phygital Arena",
-          "line": "Stand on the spot. Your body is the controller.",
-          "text": "A camera follows the player and puts their movement into the game. Save penalties, hit falling fruit, punch on the beat.",
-          "clip": "/clips/arena.mp4",
-          "image": "/photos/arena-fruit.webp",
+          "line": "Games you play by moving your body.",
           "facts": [],
           "published": true,
-          "why": "Nothing to hold and nothing to explain. Anyone who can raise a hand can play.",
           "steps": [
             {
               "title": "Raise both hands",
@@ -493,19 +371,14 @@
               "image": "/photos/sky-glider.webp",
               "clip": ""
             }
-          ],
-          "part": "Games"
+          ]
         },
         {
           "id": "active-charge",
           "title": "Active Charge Arena",
-          "line": "Step on and run.",
-          "text": "Two floor pads, side by side in the courtyard. Step on, start running, and stay where you are.",
-          "clip": "/clips/charge.mp4",
-          "image": "",
+          "line": "A running game on two floor pads.",
           "facts": [],
           "published": true,
-          "why": "Movement draws a crowd faster than a poster does.",
           "steps": [
             {
               "title": "Step on and run",
@@ -514,45 +387,42 @@
               "image": "/clips/charge.webp",
               "clip": "/clips/charge.mp4"
             }
-          ],
-          "part": "Games"
+          ]
         },
         {
           "id": "future-founder-score",
-          "part": "Games",
-          "title": "Future Founder Score",
-          "line": "What kind of founder are you?",
-          "why": "Students who would never call themselves founders find out what they would be good at.",
-          "text": "",
+          "title": "Future Founder",
+          "line": "A 3D game where you run a startup and make 15 decisions.",
           "steps": [
             {
-              "title": "Answer on the big touch screen",
-              "text": "A set of founder decisions, in Hindi or English.",
-              "frame": "photo",
-              "image": "/clips/founder.webp",
-              "clip": "/clips/founder.mp4"
+              "title": "Start",
+              "text": "Players choose English, Gujarati or Hindi and tap to begin.",
+              "frame": "tv",
+              "image": "/screens/founder-start.webp",
+              "clip": ""
             },
             {
-              "title": "Get your founder type",
-              "text": "And a picture of you as one. Scan the code to keep it.",
-              "frame": "photo",
-              "image": "/clips/founder-result.webp",
-              "clip": "/clips/founder-result.mp4"
+              "title": "Walk through your company",
+              "text": "Five departments, each with its own head to meet.",
+              "frame": "tv",
+              "image": "/clips/founder-game.webp",
+              "clip": "/clips/founder-game.mp4"
+            },
+            {
+              "title": "Make the decision",
+              "text": "Each answer raises or lowers what the company is worth.",
+              "frame": "tv",
+              "image": "/screens/founder-ask.webp",
+              "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
           "published": true
         },
         {
           "id": "build-your-startup",
           "title": "Build your startup",
-          "line": "Eight founder decisions in about four minutes.",
-          "why": "Support schemes are easier to remember once you have needed one.",
-          "text": "A touch-screen game. Students pick a sector, solve a real problem and learn which programme helps a founder at each step.",
-          "clip": "",
-          "image": "/screens/kiosk-game.webp",
+          "line": "A four-minute game about starting a company.",
           "facts": [],
           "steps": [
             {
@@ -577,16 +447,12 @@
               "clip": ""
             }
           ],
-          "published": true,
-          "part": "Games"
+          "published": true
         },
         {
           "id": "live-quiz",
           "title": "Live quiz",
-          "line": "The whole hall answers at once.",
-          "text": "The host opens a question on the main screen. Everyone answers from their own phone, against the clock, and the scores settle in front of the whole hall.",
-          "clip": "/clips/quiz.mp4",
-          "image": "/photos/quiz-question.webp",
+          "line": "The whole hall answers from their phones.",
           "facts": [
             {
               "value": "717",
@@ -602,7 +468,6 @@
             }
           ],
           "published": true,
-          "why": "A stage talks to a room. A quiz lets the room talk back, and shows who was listening.",
           "steps": [
             {
               "title": "The question goes up",
@@ -618,16 +483,12 @@
               "image": "/clips/quiz.webp",
               "clip": "/clips/quiz.mp4"
             }
-          ],
-          "part": "In the halls"
+          ]
         },
         {
           "id": "ai-photo-booth",
           "title": "AI photo booth",
-          "line": "One photo in, a new place around you.",
-          "text": "A touch-screen booth that takes one photo and makes a new portrait in the place the visitor picks. A code on the screen sends it to their phone.",
-          "clip": "",
-          "image": "",
+          "line": "Takes your photo and places you somewhere in Gujarat.",
           "facts": [
             {
               "value": "351",
@@ -643,7 +504,6 @@
             }
           ],
           "published": true,
-          "why": "Visitors leave with something worth showing, and the event travels home on their phones.",
           "steps": [
             {
               "title": "Step up",
@@ -665,17 +525,27 @@
               "frame": "kiosk",
               "image": "/screens/booth-places.webp",
               "clip": ""
+            },
+            {
+              "title": "Choose a backdrop",
+              "text": "Visitors pick where they want to be.",
+              "frame": "photo",
+              "image": "/clips/booth-backdrop.webp",
+              "clip": "/clips/booth-backdrop.mp4"
+            },
+            {
+              "title": "See the picture",
+              "text": "It appears on the big screen.",
+              "frame": "photo",
+              "image": "/clips/booth-result.webp",
+              "clip": "/clips/booth-result.mp4"
             }
-          ],
-          "part": "In the halls"
+          ]
         },
         {
           "id": "innovation-wall",
-          "part": "In the halls",
           "title": "Gujarat Innovation Wall",
           "line": "186 startups on one map.",
-          "why": "A list of startups gets a glance. A map of your own state gets a search for your own city.",
-          "text": "",
           "steps": [
             {
               "title": "The big wall",
@@ -692,8 +562,6 @@
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [
             {
               "value": "186",
@@ -709,11 +577,7 @@
         {
           "id": "digital-library",
           "title": "Digital library",
-          "line": "A book on a big screen, page by page.",
-          "why": "A shelf of reports, in the time it takes to touch a screen.",
-          "text": "A touch-screen reader that shows official books as real spreads with a page turn. It keeps working when the network does not.",
-          "clip": "",
-          "image": "/screens/library.webp",
+          "line": "Official books to read on a touch screen.",
           "facts": [],
           "steps": [
             {
@@ -724,17 +588,12 @@
               "clip": ""
             }
           ],
-          "published": true,
-          "part": "In the halls"
+          "published": true
         },
         {
           "id": "b2b-meetings",
           "title": "B2B meetings portal",
-          "line": "The right founder, the right mentor, a time and a table.",
-          "why": "Good meetings should not depend on who you bump into.",
-          "text": "Startups find mentors and investors, request a time, and get a ticket with the table on it. Online meetings open in Google Meet.",
-          "clip": "",
-          "image": "/screens/meetings.webp",
+          "line": "Founders book meetings with mentors and investors.",
           "facts": [],
           "steps": [
             {
@@ -766,16 +625,12 @@
               "clip": ""
             }
           ],
-          "published": true,
-          "part": "Meetings"
+          "published": true
         },
         {
           "id": "organiser-view",
-          "part": "Meetings",
           "title": "The organisers’ view",
-          "line": "Every meeting, from request to handshake.",
-          "why": "The team could see what was stuck while there was still time to fix it.",
-          "text": "",
+          "line": "Organisers follow every meeting request.",
           "steps": [
             {
               "title": "The overview",
@@ -799,8 +654,6 @@
               "clip": ""
             }
           ],
-          "clip": "",
-          "image": "",
           "facts": [],
           "published": true
         }
@@ -812,9 +665,10 @@
           "wide": true
         },
         {
-          "src": "/photos/sc-charge-wide.webp",
-          "alt": "Two visitors running at the Active Charge Arena",
-          "wide": false
+          "src": "/clips/charge.webp",
+          "alt": "Running at the Active Charge Arena",
+          "wide": false,
+          "clip": "/clips/charge.mp4"
         },
         {
           "src": "/photos/sc-glass-front.webp",
@@ -827,6 +681,12 @@
           "wide": false
         },
         {
+          "src": "/clips/goalkeeper.webp",
+          "alt": "Playing goalkeeper at the Phygital Arena",
+          "wide": false,
+          "clip": "/clips/goalkeeper.mp4"
+        },
+        {
           "src": "/photos/sc-arena-lights.webp",
           "alt": "A visitor playing Beat Boxer at the Phygital Arena",
           "wide": false
@@ -837,14 +697,15 @@
           "wide": false
         },
         {
+          "src": "/clips/booth-result.webp",
+          "alt": "Waiting for a picture at the AI photo booth",
+          "wide": false,
+          "clip": "/clips/booth-result.mp4"
+        },
+        {
           "src": "/photos/sc-arena-wide.webp",
           "alt": "A visitor playing at the Phygital Arena outside the venue",
           "wide": true
-        },
-        {
-          "src": "/photos/sc-quiz-phone.webp",
-          "alt": "Answering the live quiz from a phone",
-          "wide": false
         },
         {
           "src": "/photos/venue-lobby.webp",
@@ -852,13 +713,14 @@
           "wide": false
         },
         {
-          "src": "/photos/sc-venue-wide.webp",
-          "alt": "The venue and its blue pavilions",
-          "wide": false
+          "src": "/clips/pedal.webp",
+          "alt": "Two riders on the Pedal Surge bikes",
+          "wide": false,
+          "clip": "/clips/pedal.mp4"
         },
         {
-          "src": "/photos/arena-goalkeeper.webp",
-          "alt": "A visitor playing goalkeeper",
+          "src": "/photos/sc-venue-wide.webp",
+          "alt": "The venue and its blue pavilions",
           "wide": false
         },
         {
@@ -867,22 +729,25 @@
           "wide": false
         },
         {
-          "src": "/photos/kiosk.webp",
-          "alt": "Visitors at the entrance screens",
-          "wide": false
-        },
-        {
-          "src": "/photos/pedal-duo.webp",
-          "alt": "Two riders racing each other",
-          "wide": false
+          "src": "/clips/fruit.webp",
+          "alt": "Slicing fruit at the Phygital Arena",
+          "wide": false,
+          "clip": "/clips/fruit.mp4"
         },
         {
           "src": "/photos/sc-hall-tables.webp",
           "alt": "The hall between two sessions",
           "wide": false
+        },
+        {
+          "src": "/clips/quiz.webp",
+          "alt": "Answering the live quiz in the hall",
+          "wide": false,
+          "clip": "/clips/quiz.mp4"
         }
       ],
-      "published": true
+      "published": true,
+      "logo": "/brand/conclave-logo.webp"
     }
   ]
 }

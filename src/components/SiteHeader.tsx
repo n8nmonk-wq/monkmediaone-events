@@ -27,14 +27,16 @@ export default function SiteHeader() {
     return () => window.removeEventListener('keydown', close)
   }, [open])
 
-  // Reading down, the header steps aside for the page; the first move back up brings it in again.
+  // Reading down, the header steps aside for the page; the first move back up brings it in again. It stays through the opening of the home page.
   useEffect(() => {
     let last = scrollY
     const step = () => {
       const d = scrollY - last
 
       if (Math.abs(d) < 6) return
-      setAway(d > 0 && scrollY > innerHeight * 0.4)
+      const opening = document.querySelector<HTMLElement>('.open')
+
+      setAway(d > 0 && scrollY > (opening ? opening.offsetHeight * 0.6 : innerHeight * 0.4))
       last = scrollY
     }
 

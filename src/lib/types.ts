@@ -8,20 +8,16 @@ export type Activity = {
   id: string
   title: string
   line: string
-  why: string
-  text: string
   steps: Step[]
-  clip: string
-  image: string
   facts: Fact[]
-  part: string
   published: boolean
 }
 
-export type Photo = { src: string; alt: string; wide?: boolean }
+/** A photo, or a short clip with the photo as its first picture. */
+export type Photo = { src: string; alt: string; wide?: boolean; clip?: string }
 
-/** One job our software does at an event, with one picture of it. */
-export type Tool = { id: string; title: string; line: string; text: string; points: string; image: string; alt: string; tall: boolean; published: boolean }
+/** One part of an event that our software looks after. */
+export type Tool = { id: string; title: string; line: string; published: boolean }
 
 /** Another website of the company. */
 export type Site = { id: string; title: string; line: string; text: string; url: string; image: string; published: boolean }
@@ -33,18 +29,16 @@ export type EventItem = {
   dates: string
   host: string
   line: string
-  text: string
+  logo: string
   covers: Photo[]
   activities: Activity[]
   gallery: Photo[]
   published: boolean
 }
 
-/** One moment of the story on the home page. The id picks what the three bars become. */
-export type Chapter = { id: 'open' | 'register' | 'enter' | 'play' | 'stage' | 'count' | 'yours'; title: string; text: string }
-
 export type Page = {
-  chapters: Chapter[]
+  homeTitle: string
+  homeText: string
   eventsTitle: string
   softwareTitle: string
   softwareText: string
