@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
-import Stage from '@/components/Stage'
+import EventStory from '@/components/EventStory'
+import Icon from '@/components/Icon'
 import type { EventItem } from '@/lib/types'
 
 /** One event, with the logos of all of them on top to change between. */
@@ -8,7 +9,6 @@ export default function EventView({ event: e, all }: { event: EventItem; all: Ev
   return (
     <article>
       <header className='wrap event-head'>
-        <h1 className='sr'>{e.title}</h1>
         <nav aria-label='Events'>
           {all.map(o => (
             <Link key={o.id} href={`/events/${o.id}`} scroll={false} aria-current={o.id === e.id ? 'page' : undefined}>
@@ -16,19 +16,28 @@ export default function EventView({ event: e, all }: { event: EventItem; all: Ev
             </Link>
           ))}
         </nav>
-        <p>
-          {e.place}
-          <br />
-          {e.dates}
-        </p>
+        <div className='split'>
+          <p>
+            {e.place}
+            <br />
+            {e.dates}
+          </p>
+          <div>
+            <h1>
+              <span className='sr'>{e.title}. </span>
+              {e.line}
+            </h1>
+            {e.host && <p className='note'>Hosted by {e.host}</p>}
+          </div>
+        </div>
       </header>
-      <Stage key={e.id} items={e.activities} />
-      <p className='wrap note host'>
-        <Link className='link' href={`/gallery#${e.id}`}>
-          Photos from the event
+      <EventStory key={e.id} items={e.activities} />
+      <div className='wrap split'>
+        <Link className='link more' href={`/gallery#${e.id}`}>
+          See photos from the event
+          <Icon name='right' />
         </Link>
-        {e.host && <span>Hosted by {e.host}</span>}
-      </p>
+      </div>
     </article>
   )
 }

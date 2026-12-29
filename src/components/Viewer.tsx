@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import Clip from '@/components/Clip'
+import Icon from '@/components/Icon'
 import type { Photo } from '@/lib/types'
 
 /** One photo over the page, with the ones before and after it. */
@@ -33,9 +34,15 @@ export default function Viewer({ photos, at, setAt }: { photos: Photo[]; at: num
           <Clip key={p.src} src={p.clip ?? ''} poster={p.src} alt={p.alt} />
           <div className='viewer-bar'>
             <p>{p.alt}</p>
-            <button onClick={() => go(-1)}>Previous</button>
-            <button onClick={() => go(1)}>Next</button>
-            <button onClick={() => box.current?.close()}>Close</button>
+            <button aria-label='Previous' onClick={() => go(-1)}>
+              <Icon name='left' />
+            </button>
+            <button aria-label='Next' onClick={() => go(1)}>
+              <Icon name='right' />
+            </button>
+            <button aria-label='Close' onClick={() => box.current?.close()}>
+              <Icon name='close' />
+            </button>
           </div>
         </>
       )}

@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import Icon from '@/components/Icon'
+
 const links = [
   { href: '/events', label: 'Events' },
   { href: '/software', label: 'Software' },
@@ -67,8 +69,8 @@ export default function SiteHeader() {
         <Link className='btn head-cta' href='/contact' aria-current={path === '/contact' ? 'page' : undefined}>
           Contact us
         </Link>
-        <button className='menu-btn' aria-expanded={open} aria-controls='menu' onClick={() => setOpenOn(open ? null : path)}>
-          {open ? 'Close' : 'Menu'}
+        <button className='menu-btn' aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls='menu' onClick={() => setOpenOn(open ? null : path)}>
+          <Icon name={open ? 'close' : 'menu'} />
         </button>
       </div>
       {open && (

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import EnquiryForm from '@/components/EnquiryForm'
+import Icon from '@/components/Icon'
 import { getContent } from '@/lib/store'
 
 export const metadata: Metadata = { title: 'Contact', description: 'Tell Monk Media One about your event, or visit our creative, tech and portfolio websites.' }
@@ -14,14 +15,27 @@ export default async function Contact() {
       <section className='wrap block direct'>
         <div className='direct-ways'>
           {page.contactText && <p className='lead'>{page.contactText}</p>}
-          <a href={`tel:${page.phone.replace(/[^+\d]/g, '')}`}>{page.phone}</a>
-          <a href={`mailto:${page.email}`}>{page.email}</a>
+          <a href={`tel:${page.phone.replace(/[^+\d]/g, '')}`}>
+            <Icon name='phone' />
+            {page.phone}
+          </a>
+          <a href={`mailto:${page.email}`}>
+            <Icon name='mail' />
+            {page.email}
+          </a>
         </div>
         <address>
-          <p>{page.address}</p>
-          <p>{page.hours}</p>
+          <p>
+            <Icon name='pin' />
+            {page.address}
+          </p>
+          <p>
+            <Icon name='clock' />
+            {page.hours}
+          </p>
           <a className='link' href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Monk Media One, ${page.address}`)}`}>
             Open in Maps
+            <Icon name='out' />
           </a>
         </address>
       </section>
@@ -34,7 +48,10 @@ export default async function Contact() {
                 <a href={s.url}>
                   <strong>{s.line}</strong>
                   <span>{s.text}</span>
-                  <span className='link'>{s.title}</span>
+                  <span className='link'>
+                    {s.title}
+                    <Icon name='out' />
+                  </span>
                   <img src={s.image} alt='' loading='lazy' />
                 </a>
               </li>

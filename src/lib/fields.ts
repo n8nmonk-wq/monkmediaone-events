@@ -24,6 +24,8 @@ const photos = (key: string, label: string, hint?: string): Field => ({
   ]
 })
 
+const part: Field[] = [title, { key: 'text', label: 'One sentence', type: 'area' }]
+
 /** Something we made for an event: what it is, and pictures of how it works. */
 const activity: Field[] = [
   published,
@@ -35,7 +37,7 @@ const activity: Field[] = [
     type: 'list',
     item: 'step',
     title: 'title',
-    hint: 'All pictures stand side by side on the event page, clips first.',
+    hint: 'All pictures are shown on the event page in this order. The words appear when a picture is opened.',
     fields: [
       { key: 'title', label: 'Step', type: 'text' },
       { key: 'text', label: 'What happens', type: 'area' },
@@ -54,18 +56,6 @@ const activity: Field[] = [
       { key: 'image', label: 'Picture', type: 'image' },
       { key: 'clip', label: 'Clip', type: 'clip', hint: 'Optional. Address of a short silent MP4.' }
     ]
-  },
-  {
-    key: 'facts',
-    label: 'Numbers',
-    hint: 'Shown under the pictures.',
-    type: 'list',
-    item: 'number',
-    title: 'label',
-    fields: [
-      { key: 'value', label: 'Number', type: 'text' },
-      { key: 'label', label: 'What it counts', type: 'text' }
-    ]
   }
 ]
 
@@ -80,7 +70,7 @@ export const sections: Record<Section, { label: string; item?: string; path: str
       { key: 'place', label: 'Place', type: 'text' },
       { key: 'dates', label: 'Dates', type: 'text' },
       { key: 'host', label: 'Hosted by', type: 'text' },
-      { key: 'line', label: 'One line', type: 'text', hint: 'Shown under the logo on Home.' },
+      { key: 'line', label: 'One line', type: 'text', hint: 'Shown on Home and as the heading of the event page.' },
       { key: 'logo', label: 'Logo', type: 'image', hint: 'Shown on Home and at the top of the event pages. A PNG or WebP without a background looks best.' },
       photos('covers', 'Cover photos', 'Shown first in the Gallery, and when someone shares the event’s link.'),
       {
@@ -113,9 +103,12 @@ export const sections: Record<Section, { label: string; item?: string; path: str
         fields: [
           published,
           title,
-          { key: 'line', label: 'What we do there, in one line', type: 'text' }
+          { key: 'line', label: 'What we do there, in one line', type: 'text' },
+          { key: 'parts', label: 'What it includes', type: 'list', item: 'part', title: 'title', hint: 'Listed under the chart.', fields: part }
         ]
       },
+      { key: 'stepsTitle', label: 'Heading over how we work', type: 'text' },
+      { key: 'steps', label: 'How we work, on Home', type: 'list', item: 'step', title: 'title', fields: part },
       { key: 'galleryTitle', label: 'Gallery heading', type: 'text' },
       { key: 'contactTitle', label: 'Contact heading', type: 'text' },
       { key: 'contactText', label: 'Contact text', type: 'area' },

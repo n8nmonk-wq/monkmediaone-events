@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
 
+import Icon from '@/components/Icon'
 import { sendEnquiry } from '@/lib/enquiry-actions'
 
 const KINDS = ['summit', 'conference', 'expo', 'hackathon', 'delegation visit', 'round table', 'launch', 'different kind of event']
@@ -47,6 +48,7 @@ export default function EnquiryForm({ title, whatsapp }: { title: string; whatsa
           <h1>Thank you, {state.name}.</h1>
           <p>We have your message.</p>
           <a className='btn' href={wa}>
+            <Icon name='whatsapp' />
             Continue on WhatsApp
           </a>
         </div>
@@ -78,6 +80,7 @@ export default function EnquiryForm({ title, whatsapp }: { title: string; whatsa
           {busy ? 'Sending' : 'Send'}
         </button>
         <a className='link' href={wa}>
+          <Icon name='whatsapp' />
           Send on WhatsApp instead
         </a>
         <p className='ask-error' role='alert'>

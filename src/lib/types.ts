@@ -1,5 +1,3 @@
-export type Fact = { value: string; label: string }
-
 export type Frame = 'tv' | 'laptop' | 'kiosk' | 'phone' | 'photo'
 
 export type Step = { title: string; text: string; frame: Frame; image: string; clip: string }
@@ -9,7 +7,6 @@ export type Activity = {
   title: string
   line: string
   steps: Step[]
-  facts: Fact[]
   published: boolean
 }
 
@@ -17,7 +14,10 @@ export type Activity = {
 export type Photo = { src: string; alt: string; wide?: boolean; clip?: string }
 
 /** One part of an event that our software looks after. */
-export type Tool = { id: string; title: string; line: string; published: boolean }
+export type Tool = { id: string; title: string; line: string; parts: Part[]; published: boolean }
+
+/** A heading with one sentence. */
+export type Part = { id: string; title: string; text: string }
 
 /** Another website of the company. */
 export type Site = { id: string; title: string; line: string; text: string; url: string; image: string; published: boolean }
@@ -43,6 +43,8 @@ export type Page = {
   softwareTitle: string
   softwareText: string
   software: Tool[]
+  stepsTitle: string
+  steps: Part[]
   galleryTitle: string
   contactTitle: string
   contactText: string

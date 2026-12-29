@@ -7,7 +7,7 @@ import { cache } from 'react'
 import { neon } from '@neondatabase/serverless'
 
 import seed from '../../data/seed.json'
-import type { Content, Enquiry, Page, Section } from '@/lib/types'
+import type { Content, Enquiry, Section } from '@/lib/types'
 
 /*
  * The whole site is two records: page and events. Enquiries from the contact form are kept beside them.
@@ -59,20 +59,26 @@ async function readLive(): Promise<Partial<Content>> {
 }
 
 /** Everything, drafts included. One query per render. */
-export const getAll = cache(async (): Promise<Content> => ({ ...(seed as unknown as Content), ...(await readLive()) }))
+export const getAll = cache(async (): Promise<Content> => {
+  const first = seed as unknown as Content
+  const all = { ...first, ...(await readLive()) }
+  // A page saved before a field existed still gets that field from the seed.
+  const page = { ...first.page, ...all.page }
+  // A software list saved for an earlier version of that page does not fit this one; then the seed's own is used.
+  const software = page.software?.some(t => t.id === 'signup') ? page.software : first.page.software
+  const parts = (id: string) => first.page.software.find(t => t.id === id)?.parts ?? []
+
+  return { ...all, page: { ...page, software: software.map(t => ({ ...t, parts: t.parts ?? parts(t.id) })) } }
+})
 
 /** What visitors may see. */
 export const getContent = cache(async (): Promise<Content> => {
-  const all = await getAll()
-  // A page saved before a field existed still gets that field from the seed.
-  const page = { ...(seed.page as unknown as Page), ...all.page }
-  // A software list saved for an earlier version of that page does not fit this one; then the seed's own is shown.
-  const software = page.software?.some(t => t.id === 'signup') ? page.software : (seed.page as unknown as Page).software
+  const { page, events } = await getAll()
   const live = <T extends { published: boolean }>(items: T[]) => items.filter(i => i.published)
 
   return {
-    page: { ...page, software: live(software), sites: live(page.sites ?? []) },
-    events: live(all.events).map(e => ({ ...e, activities: live(e.activities) }))
+    page: { ...page, software: live(page.software), sites: live(page.sites ?? []) },
+    events: live(events).map(e => ({ ...e, activities: live(e.activities) }))
   }
 })
 

@@ -17,25 +17,143 @@
         "id": "signup",
         "title": "Sign-up",
         "line": "Your event’s website, form and passes. You see every sign-up as it happens.",
-        "published": true
+        "published": true,
+        "parts": [
+          {
+            "id": "event-website",
+            "title": "Event website",
+            "text": "Programme, speakers, venue and sign-⁠up, designed for your event."
+          },
+          {
+            "id": "forms-that-change-with-the-guest",
+            "title": "Forms that change with the guest",
+            "text": "A student, a speaker and a sponsor each see only the questions meant for them."
+          },
+          {
+            "id": "approval",
+            "title": "Approval",
+            "text": "Choose which guests need a yes from you before they get a pass."
+          },
+          {
+            "id": "one-guest-list",
+            "title": "One guest list",
+            "text": "Sorted by kind of guest, with double sign-⁠ups marked."
+          },
+          {
+            "id": "passes-and-badges",
+            "title": "Passes and badges",
+            "text": "Every guest gets a code. The desk finds the name and prints the badge."
+          }
+        ]
       },
       {
         "id": "entry",
         "title": "Entry",
         "line": "Guests scan in at the door. Staff know at once who may enter.",
-        "published": true
+        "published": true,
+        "parts": [
+          {
+            "id": "scan-with-a-phone",
+            "title": "Scan with a phone",
+            "text": "Staff point a phone at the pass. No special machine is needed."
+          },
+          {
+            "id": "a-clear-yes-or-no",
+            "title": "A clear yes or no",
+            "text": "Green or red, with the guest’s name and what kind of guest it is."
+          },
+          {
+            "id": "areas",
+            "title": "Areas",
+            "text": "Decide who may enter the hall, the lounge or the backstage."
+          },
+          {
+            "id": "one-pass-one-entry",
+            "title": "One pass, one entry",
+            "text": "If a ticket has already been used, staff see when."
+          },
+          {
+            "id": "staff-accounts",
+            "title": "Staff accounts",
+            "text": "Each person signs in, so you know who was at which door."
+          }
+        ]
       },
       {
         "id": "join",
         "title": "Experiences",
         "line": "Games, quizzes, photo booths and touch screens made for your event.",
-        "published": true
+        "published": true,
+        "parts": [
+          {
+            "id": "races",
+            "title": "Races",
+            "text": "Guests race each other on real bikes, with speed and power on the big screen."
+          },
+          {
+            "id": "movement-games",
+            "title": "Movement games",
+            "text": "A camera follows the player. Nothing to hold and nothing to learn."
+          },
+          {
+            "id": "3d-games",
+            "title": "3D games",
+            "text": "A story about your subject, with decisions that change how it ends."
+          },
+          {
+            "id": "live-quiz",
+            "title": "Live quiz",
+            "text": "The question is on stage, and every phone in the hall can answer."
+          },
+          {
+            "id": "ai-photo-booth",
+            "title": "AI photo booth",
+            "text": "Guests see themselves in a new place and take the picture home."
+          },
+          {
+            "id": "walls-and-touch-screens",
+            "title": "Walls and touch screens",
+            "text": "Maps, exhibitors, books and lists that visitors explore by touch."
+          },
+          {
+            "id": "meeting-booking",
+            "title": "Meeting booking",
+            "text": "Guests ask for a meeting, agree on a time and get a table."
+          },
+          {
+            "id": "something-new",
+            "title": "Something new",
+            "text": "Tell us the idea. We design it and build it."
+          }
+        ]
       },
       {
         "id": "report",
         "title": "Report",
         "line": "Who came, when, and what they enjoyed. Live on the day, complete after it.",
-        "published": true
+        "published": true,
+        "parts": [
+          {
+            "id": "sign-ups-and-arrivals",
+            "title": "Sign-ups and arrivals",
+            "text": "How many signed up, how many came and when they arrived."
+          },
+          {
+            "id": "what-people-did",
+            "title": "What people did",
+            "text": "Players, answers, pictures and scores from every experience."
+          },
+          {
+            "id": "meetings",
+            "title": "Meetings",
+            "text": "How many were asked for, accepted and held, and who met whom."
+          },
+          {
+            "id": "live-on-the-day",
+            "title": "Live on the day",
+            "text": "The same page while the event is running, for your team only."
+          }
+        ]
       }
     ],
     "galleryTitle": "Gallery",
@@ -71,7 +189,30 @@
         "published": true
       }
     ],
-    "softwareText": "Sample figures for an event of 1,200 guests."
+    "softwareText": "Sample figures for an event of 1,200 guests.",
+    "stepsTitle": "How we work with you",
+    "steps": [
+      {
+        "id": "you-tell-us-about-the-event",
+        "title": "You tell us about the event",
+        "text": "What it is for, who is coming, and what you would like them to do."
+      },
+      {
+        "id": "we-design-and-build",
+        "title": "We design and build",
+        "text": "Everything carries your event’s name and look, and you try it before anyone else."
+      },
+      {
+        "id": "we-set-it-up-at-the-venue",
+        "title": "We set it up at the venue",
+        "text": "Screens, bikes, scanners and booths, tested in the place where they will be used."
+      },
+      {
+        "id": "you-get-the-numbers",
+        "title": "You get the numbers",
+        "text": "Live while the event runs, and as a report when it is over."
+      }
+    ]
   },
   "events": [
     {
@@ -128,7 +269,6 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         },
         {
@@ -151,7 +291,6 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         }
       ],
@@ -191,7 +330,7 @@
       "place": "Mahatma Mandir, Gandhinagar",
       "dates": "10 and 11 December 2026",
       "host": "SSIP, i-Hub Gujarat, GKS and the Education Department, Government of Gujarat",
-      "line": "Registration, games, a live quiz and meeting booking for a two-day startup event.",
+      "line": "Registration, games, a live quiz and meeting booking for a two-⁠day startup event.",
       "covers": [
         {
           "src": "/photos/venue-outside.webp",
@@ -237,7 +376,6 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         },
         {
@@ -253,7 +391,6 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         },
         {
@@ -283,27 +420,12 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         },
         {
           "id": "pedal-surge",
           "title": "Pedal Surge",
           "line": "Two people race each other on real bikes.",
-          "facts": [
-            {
-              "value": "210",
-              "label": "riders"
-            },
-            {
-              "value": "144",
-              "label": "races"
-            },
-            {
-              "value": "85.9 km",
-              "label": "ridden on the spot"
-            }
-          ],
           "published": true,
           "steps": [
             {
@@ -333,7 +455,6 @@
           "id": "phygital-arena",
           "title": "Phygital Arena",
           "line": "Games you play by moving your body.",
-          "facts": [],
           "published": true,
           "steps": [
             {
@@ -377,7 +498,6 @@
           "id": "active-charge",
           "title": "Active Charge Arena",
           "line": "A running game on two floor pads.",
-          "facts": [],
           "published": true,
           "steps": [
             {
@@ -416,14 +536,12 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         },
         {
           "id": "build-your-startup",
           "title": "Build your startup",
           "line": "A four-minute game about starting a company.",
-          "facts": [],
           "steps": [
             {
               "title": "Meet Rocky",
@@ -453,20 +571,6 @@
           "id": "live-quiz",
           "title": "Live quiz",
           "line": "The whole hall answers from their phones.",
-          "facts": [
-            {
-              "value": "717",
-              "label": "players"
-            },
-            {
-              "value": "5",
-              "label": "rounds"
-            },
-            {
-              "value": "5,871",
-              "label": "answers"
-            }
-          ],
           "published": true,
           "steps": [
             {
@@ -489,20 +593,6 @@
           "id": "ai-photo-booth",
           "title": "AI photo booth",
           "line": "Takes your photo and places you somewhere in Gujarat.",
-          "facts": [
-            {
-              "value": "351",
-              "label": "portraits made"
-            },
-            {
-              "value": "153",
-              "label": "saved to phones"
-            },
-            {
-              "value": "12.5 sec",
-              "label": "average wait"
-            }
-          ],
           "published": true,
           "steps": [
             {
@@ -562,23 +652,12 @@
               "clip": ""
             }
           ],
-          "facts": [
-            {
-              "value": "186",
-              "label": "startups"
-            },
-            {
-              "value": "26",
-              "label": "sectors"
-            }
-          ],
           "published": true
         },
         {
           "id": "digital-library",
           "title": "Digital library",
           "line": "Official books to read on a touch screen.",
-          "facts": [],
           "steps": [
             {
               "title": "Touch and read",
@@ -594,7 +673,6 @@
           "id": "b2b-meetings",
           "title": "B2B meetings portal",
           "line": "Founders book meetings with mentors and investors.",
-          "facts": [],
           "steps": [
             {
               "title": "See your day",
@@ -654,7 +732,6 @@
               "clip": ""
             }
           ],
-          "facts": [],
           "published": true
         }
       ],

@@ -22,7 +22,7 @@ export default function Motion() {
 
   useEffect(() => {
     if (calm()) return
-    const l = new Lenis({ lerp: 0.12, anchors: { offset: -80 } })
+    const l = new Lenis({ lerp: 0.12, anchors: true })
     const tick = (t: number) => l.raf(t * 1000)
 
     lenis.current = l
@@ -77,12 +77,14 @@ export default function Motion() {
   }, [router])
 
   useEffect(() => {
+    // Measure the new page first: the one before it may have been shorter.
+    lenis.current?.resize()
     if (!location.hash) {
       lenis.current?.scrollTo(0, { immediate: true, force: true })
     } else {
       const el = document.getElementById(location.hash.slice(1))
 
-      if (el) lenis.current?.scrollTo(el, { immediate: true, force: true, offset: -80 })
+      if (el) lenis.current?.scrollTo(el, { immediate: true, force: true })
     }
     ScrollTrigger.refresh()
     const t = setTimeout(() => reveal.current(), 200)

@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import Icon from '@/components/Icon'
 import type { Page } from '@/lib/types'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -42,11 +43,22 @@ export default function SiteFooter({ page }: { page: Page }) {
           </>
         )}
         <nav aria-label='Contact and social'>
-          <a href={wa}>WhatsApp</a>
-          <a href={`mailto:${page.email}`}>Email</a>
-          {page.instagram && <a href={page.instagram}>Instagram</a>}
-          {page.linkedin && <a href={page.linkedin}>LinkedIn</a>}
-          {page.youtube && <a href={page.youtube}>YouTube</a>}
+          {(
+            [
+              ['whatsapp', 'WhatsApp', wa],
+              ['mail', 'Email', `mailto:${page.email}`],
+              ['instagram', 'Instagram', page.instagram],
+              ['linkedin', 'LinkedIn', page.linkedin],
+              ['youtube', 'YouTube', page.youtube]
+            ] as const
+          ).map(
+            ([icon, name, href]) =>
+              href && (
+                <a key={icon} href={href} aria-label={name} title={name}>
+                  <Icon name={icon} />
+                </a>
+              )
+          )}
         </nav>
       </div>
       <nav className='wrap foot-end' aria-label='Footer'>
@@ -61,7 +73,7 @@ export default function SiteFooter({ page }: { page: Page }) {
         <a href='https://academy.monkmediaone.tech'>Academy</a>
       </nav>
       {/* The logo, as large as the page: three bars, then the name. */}
-      <svg className='foot-word' viewBox='0 0 1440 300' aria-hidden='true'>
+      <svg className='foot-word' viewBox='0 188 1440 112' aria-hidden='true'>
         <g>
           <text x='227' y='290' textLength='400'>
             MONK
