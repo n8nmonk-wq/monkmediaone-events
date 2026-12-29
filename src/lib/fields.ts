@@ -30,6 +30,7 @@ const part: Field[] = [title, { key: 'text', label: 'One sentence', type: 'area'
 const activity: Field[] = [
   published,
   title,
+  { key: 'group', label: 'Group', type: 'text', hint: 'The heading it stands under, such as Games. Use the same word for all that belong together.' },
   { key: 'line', label: 'What it is', type: 'text' },
   {
     key: 'steps',
@@ -37,7 +38,7 @@ const activity: Field[] = [
     type: 'list',
     item: 'step',
     title: 'title',
-    hint: 'All pictures are shown on the event page in this order. The words appear when a picture is opened.',
+    hint: 'The pictures are shown in this order when a visitor chooses the activity. The words appear when a picture is opened.',
     fields: [
       { key: 'title', label: 'Step', type: 'text' },
       { key: 'text', label: 'What happens', type: 'area' },
@@ -89,6 +90,8 @@ export const sections: Record<Section, { label: string; item?: string; path: str
     path: '/',
     fields: [
       { key: 'homeTitle', label: 'Home heading', type: 'text', required: true },
+      { key: 'homeStrike', label: 'Word to strike out in the Home heading', type: 'text', hint: 'Exactly as it is written in the heading. Leave empty for a plain heading.' },
+      { key: 'homeInstead', label: 'Word written in its place', type: 'text' },
       { key: 'homeText', label: 'Home text', type: 'area', hint: 'One short line.' },
       { key: 'eventsTitle', label: 'Events heading', type: 'text' },
       { key: 'softwareTitle', label: 'Software heading', type: 'text' },

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 
+import Heading from '@/components/Heading'
 import Icon from '@/components/Icon'
+import Moving from '@/components/Moving'
 import Opening from '@/components/Opening'
 import { getContent } from '@/lib/store'
 
@@ -9,48 +11,37 @@ export default async function Home() {
 
   return (
     <>
-      <Opening title={page.homeTitle} text={page.homeText} />
+      <Opening title={page.homeTitle} strike={page.homeStrike} instead={page.homeInstead} text={page.homeText} />
       {events.length > 0 && (
         <section className='wrap block'>
-          <h2>{page.eventsTitle}</h2>
-          {events.map(e => (
-            <article key={e.id} className='split shown'>
-              <header>
-                <h3>{e.logo ? <img src={e.logo} alt={e.title} loading='lazy' /> : e.title}</h3>
-                <p>
-                  {e.place}
-                  <br />
-                  {e.dates}
-                </p>
-              </header>
-              <div>
-                <p className='shown-line'>{e.line}</p>
-                {e.activities.length > 0 && (
-                  <>
-                    <ul className='shown-names'>
-                      {e.activities.map(a => (
-                        <li key={a.id}>
-                          <Link href={`/events/${e.id}#${a.id}`}>{a.title}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link className='link' href={`/events/${e.id}`}>
-                      See the whole event
-                      <Icon name='right' />
-                    </Link>
-                  </>
-                )}
-              </div>
-            </article>
-          ))}
+          <Heading text={page.eventsTitle} move='rise' />
+          <div className='shown'>
+            {events.map(e => (
+              <Link key={e.id} href={`/events/${e.id}`}>
+                <Moving id={e.id} />
+                <div>
+                  <h3>{e.logo ? <img src={e.logo} alt={e.title} loading='lazy' /> : e.title}</h3>
+                  <p className='note'>
+                    {e.place}
+                    <br />
+                    {e.dates}
+                  </p>
+                  <span className='round'>
+                    <Icon name='right' />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
       {page.steps.length > 0 && (
         <section className='wrap block'>
-          <h2>{page.stepsTitle}</h2>
+          <Heading text={page.stepsTitle} move='read' />
           <ol className='steps'>
             {page.steps.map(s => (
               <li key={s.id}>
+                <Moving id={s.id} />
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </li>

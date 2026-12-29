@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 
+import Heading from '@/components/Heading'
 import Clip from '@/components/Clip'
 import Viewer from '@/components/Viewer'
 import type { Photo } from '@/lib/types'
@@ -38,7 +39,7 @@ export default function Pins({ title, albums = [], photos }: { title?: string; a
     <section className='wrap pins'>
       {title && (
         <header>
-          <h1>{title}</h1>
+          <Heading as='h1' text={title} move='focus' />
           {albums.length > 1 && (
             <div>
               {[{ id: '', title: 'All' }, ...albums].map(a => (

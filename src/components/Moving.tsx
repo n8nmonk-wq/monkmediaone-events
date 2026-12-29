@@ -2,12 +2,15 @@
 
 import { useEffect, useRef } from 'react'
 
+import { HOME } from '@/lib/home-scenes'
 import { SCENES } from '@/lib/scenes'
+
+const ALL = { ...SCENES, ...HOME }
 
 /** One drawing that shows a step instead of describing it. It moves only while it is on screen. */
 export default function Moving({ id, eager }: { id: string; eager?: boolean }) {
   const root = useRef<HTMLDivElement>(null)
-  const scene = SCENES[id]
+  const scene = ALL[id]
 
   useEffect(() => {
     if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -17,21 +20,25 @@ export default function Moving({ id, eager }: { id: string; eager?: boolean }) {
 
     if (!g) return
     const pics: Record<string, HTMLImageElement> = {}
-    let [frame, last, t] = [0, 0, 0]
+    let [frame, last, t] = [0, 0, scene.from ?? 0]
     let state: 'waiting' | 'loading' | 'ready' | 'gone' = 'waiting'
     let seen = false
 
-    const paint = (now: number) => {
-      frame = requestAnimationFrame(paint)
-      t += Math.min(0.05, Math.max(0, (now - last) / 1000))
-      last = now
+    const show = () => {
       const k = canvas.width / scene.w
 
       g.setTransform(k, 0, 0, k, -scene.x * k, -scene.y * k)
       g.globalAlpha = 1
       g.imageSmoothingQuality = 'high'
-      g.drawImage(pics[scene.files[0]], scene.x, scene.y)
+      if (scene.from === undefined) g.drawImage(pics[scene.files[0]], scene.x, scene.y)
+      else g.clearRect(scene.x, scene.y, scene.w, scene.h)
       scene.draw({ g, t, pics })
+    }
+    const paint = (now: number) => {
+      frame = requestAnimationFrame(paint)
+      t += Math.min(0.05, Math.max(0, (now - last) / 1000))
+      last = now
+      show()
     }
     const play = () => {
       cancelAnimationFrame(frame)
@@ -50,12 +57,14 @@ export default function Moving({ id, eager }: { id: string; eager?: boolean }) {
       )
       if ((state as string) === 'gone') return
       state = 'ready'
-      el.dataset.live = ''
+      show()
+      el.dataset.live = scene.from === undefined ? '' : 'bare'
       play()
     }
     const size = new ResizeObserver(() => {
       canvas.width = Math.min(scene.w * 1.5, Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2)))
       canvas.height = Math.round((canvas.width * scene.h) / scene.w)
+      if (state === 'ready') show() // A canvas goes blank when its size changes.
     })
     // The pictures are fetched shortly before they are needed.
     const near = new IntersectionObserver(([e]) => e.isIntersecting && state === 'waiting' && load().catch(() => {}), { rootMargin: '60% 0px' })
@@ -85,7 +94,7 @@ export default function Moving({ id, eager }: { id: string; eager?: boolean }) {
 
   return (
     <div ref={root} className='moving' style={{ '--w': scene.w, '--h': scene.h } as React.CSSProperties}>
-      <img src={`/scene/${scene.files[0]}.webp`} alt={scene.alt} width={scene.w} height={scene.h} loading={eager ? undefined : 'lazy'} />
+      <img src={`/scene/${scene.from === undefined ? scene.files[0] : `${id}-still`}.webp`} alt={scene.alt} width={scene.w} height={scene.h} loading={eager ? undefined : 'lazy'} />
       <canvas aria-hidden='true' />
     </div>
   )

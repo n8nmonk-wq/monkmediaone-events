@@ -8,6 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import Face from '@/components/Face'
+import Heading from '@/components/Heading'
 import Icon from '@/components/Icon'
 import { GLYPHS } from '@/lib/glyphs'
 import type { Page } from '@/lib/types'
@@ -37,9 +39,9 @@ export default function SiteFooter({ page }: { page: Page }) {
         {/* The contact page has already asked. */}
         {path !== '/contact' && (
           <>
-            <h2>{page.contactTitle}</h2>
+            <Heading text={page.contactTitle} move='swell' />
             <Link className='btn' href='/contact'>
-              Contact us
+              <Face>Contact us</Face>
             </Link>
           </>
         )}

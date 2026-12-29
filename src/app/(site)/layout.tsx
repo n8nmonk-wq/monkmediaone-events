@@ -11,7 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <a className='skip' href='#main'>
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader page={page} />
       <main id='main'>{children}</main>
       <SiteFooter page={page} />
       <Motion />

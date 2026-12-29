@@ -1,6 +1,8 @@
 {
   "page": {
     "homeTitle": "We build the software your event runs on.",
+    "homeStrike": "software",
+    "homeInstead": "experience",
     "homeText": "Registration, games and live reports. Everything in colour is ours.",
     "eventsTitle": "Events we’ve worked on",
     "contactTitle": "Tell us about your event.",
@@ -171,23 +173,23 @@
     "steps": [
       {
         "id": "you-tell-us-about-the-event",
-        "title": "You tell us about the event",
-        "text": "What it is for, who is coming, and what you would like them to do."
+        "title": "You tell us",
+        "text": "The date, the guests, the idea."
       },
       {
         "id": "we-design-and-build",
-        "title": "We design and build",
-        "text": "Everything carries your event’s name and look, and you try it before anyone else."
+        "title": "We build it",
+        "text": "In your event’s name and look."
       },
       {
         "id": "we-set-it-up-at-the-venue",
-        "title": "We set it up at the venue",
-        "text": "Screens, bikes, scanners and booths, tested in the place where they will be used."
+        "title": "We set it up",
+        "text": "And test it at your venue."
       },
       {
         "id": "you-get-the-numbers",
         "title": "You get the numbers",
-        "text": "Live while the event runs, and as a report when it is over."
+        "text": "Live, and in a final report."
       }
     ]
   },
@@ -329,6 +331,7 @@
         {
           "id": "registration",
           "title": "Website and registration",
+          "group": "Arrival",
           "line": "The event website and sign-up form.",
           "steps": [
             {
@@ -358,6 +361,7 @@
         {
           "id": "registration-desk",
           "title": "Registration desk",
+          "group": "Arrival",
           "line": "Staff find a guest and print the badge.",
           "steps": [
             {
@@ -373,6 +377,7 @@
         {
           "id": "gate-security",
           "title": "Gate security",
+          "group": "Arrival",
           "line": "Guards scan each pass at the door.",
           "steps": [
             {
@@ -402,6 +407,7 @@
         {
           "id": "pedal-surge",
           "title": "Pedal Surge",
+          "group": "Games",
           "line": "Two people race each other on real bikes.",
           "published": true,
           "steps": [
@@ -431,6 +437,7 @@
         {
           "id": "phygital-arena",
           "title": "Phygital Arena",
+          "group": "Games",
           "line": "Games you play by moving your body.",
           "published": true,
           "steps": [
@@ -474,6 +481,7 @@
         {
           "id": "active-charge",
           "title": "Active Charge Arena",
+          "group": "Games",
           "line": "A running game on two floor pads.",
           "published": true,
           "steps": [
@@ -489,6 +497,7 @@
         {
           "id": "future-founder-score",
           "title": "Future Founder",
+          "group": "Games",
           "line": "A 3D game where you run a startup and make 15 decisions.",
           "steps": [
             {
@@ -518,6 +527,7 @@
         {
           "id": "build-your-startup",
           "title": "Build your startup",
+          "group": "Games",
           "line": "A four-minute game about starting a company.",
           "steps": [
             {
@@ -547,6 +557,7 @@
         {
           "id": "live-quiz",
           "title": "Live quiz",
+          "group": "Around the venue",
           "line": "The whole hall answers from their phones.",
           "published": true,
           "steps": [
@@ -569,6 +580,7 @@
         {
           "id": "ai-photo-booth",
           "title": "AI photo booth",
+          "group": "Around the venue",
           "line": "Takes your photo and places you somewhere in Gujarat.",
           "published": true,
           "steps": [
@@ -612,6 +624,7 @@
         {
           "id": "innovation-wall",
           "title": "Gujarat Innovation Wall",
+          "group": "Around the venue",
           "line": "186 startups on one map.",
           "steps": [
             {
@@ -634,6 +647,7 @@
         {
           "id": "digital-library",
           "title": "Digital library",
+          "group": "Around the venue",
           "line": "Official books to read on a touch screen.",
           "steps": [
             {
@@ -649,6 +663,7 @@
         {
           "id": "b2b-meetings",
           "title": "B2B meetings portal",
+          "group": "Meetings",
           "line": "Founders book meetings with mentors and investors.",
           "steps": [
             {
@@ -678,6 +693,7 @@
         {
           "id": "organiser-view",
           "title": "The organisers’ view",
+          "group": "Meetings",
           "line": "Organisers follow every meeting request.",
           "steps": [
             {

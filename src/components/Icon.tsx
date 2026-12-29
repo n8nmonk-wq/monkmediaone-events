@@ -6,6 +6,7 @@ import { GLYPHS } from '@/lib/glyphs'
 const LINE = {
   menu: 'M3.5 6.5h17M3.5 12h17M3.5 17.5h17',
   tick: 'M5 12.5l4.5 4.5L19 7.5',
+  plus: 'M12 5v14M5 12h14',
   close: 'M5.5 5.5l13 13M18.5 5.5l-13 13',
   left: 'M19.5 12h-15M11 5.5L4.5 12l6.5 6.5',
   right: 'M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5',

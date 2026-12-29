@@ -5,6 +5,8 @@ export type Step = { title: string; text: string; frame: Frame; image: string; c
 export type Activity = {
   id: string
   title: string
+  /** The heading it stands under on the event page */
+  group?: string
   line: string
   steps: Step[]
   published: boolean
@@ -38,6 +40,8 @@ export type EventItem = {
 
 export type Page = {
   homeTitle: string
+  homeStrike: string
+  homeInstead: string
   homeText: string
   eventsTitle: string
   softwareTitle: string

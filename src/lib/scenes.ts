@@ -1,7 +1,7 @@
 /** The four moving drawings of the Software page. Each is a still picture; what our software does in it is drawn on top. */
-type Draw = CanvasRenderingContext2D
+export type Draw = CanvasRenderingContext2D
 type Pics = Record<string, HTMLImageElement>
-type Now = { g: Draw; t: number; pics: Pics }
+export type Now = { g: Draw; t: number; pics: Pics }
 export type Scene = {
   /** Size of the picture, and where its corner sits in the drawing it was cut from. All points below are places in that drawing. */
   w: number
@@ -9,30 +9,32 @@ export type Scene = {
   x: number
   y: number
   files: string[]
+  /** Drawn on nothing, starting from this second. Its still picture is `<id>-still.webp`, taken at that same second. */
+  from?: number
   alt: string
   draw: (now: Now) => void
 }
 
 const BLUE = '#2640c4'
-const GREEN = '#1fbf75'
-const span = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)))
-const ease = (k: number) => 1 - (1 - k) ** 3
+export const GREEN = '#1fbf75'
+export const span = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)))
+export const ease = (k: number) => 1 - (1 - k) ** 3
 /** 1 between two moments, with a very short blend at both ends */
-const during = (p: number, from: number, to: number) => Math.max(0, Math.min(1, (p - from) / 0.12, (to - p) / 0.12))
+export const during = (p: number, from: number, to: number) => Math.max(0, Math.min(1, (p - from) / 0.12, (to - p) / 0.12))
 
 function trace(g: Draw, points: number[][]) {
   g.beginPath()
   points.forEach(([x, y]) => g.lineTo(x, y))
   g.closePath()
 }
-function inside(g: Draw, points: number[][], draw: () => void) {
+export function inside(g: Draw, points: number[][], draw: () => void) {
   g.save()
   trace(g, points)
   g.clip()
   draw()
   g.restore()
 }
-function bar(g: Draw, x: number, y: number, w: number, h: number, color: string) {
+export function bar(g: Draw, x: number, y: number, w: number, h: number, color: string) {
   g.fillStyle = color
   g.beginPath()
   g.roundRect(x, y, w, h, h / 2)

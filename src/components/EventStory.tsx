@@ -3,106 +3,138 @@
 import { useEffect, useRef, useState } from 'react'
 
 import Clip from '@/components/Clip'
+import Icon from '@/components/Icon'
 import Viewer from '@/components/Viewer'
 import type { Activity, Frame, Step } from '@/lib/types'
 
 const SHAPE: Record<Frame, number> = { tv: 16 / 9, laptop: 1.4, kiosk: 9 / 16, phone: 390 / 844, photo: 2 / 3 }
 const wide = (l: Step[]) => l.reduce((a, s) => a + SHAPE[s.frame], 0)
+const fetchSoon = (l?: Step[]) => l?.forEach(s => s.image && (new Image().src = s.image))
 
-/** Shares the pictures out over as few rows as keep them readable. Each row takes the full width by the shapes of its pictures, so nothing is cut and no gap is left. */
-function rows(steps: Step[]) {
-  // Of several full screens the first gets a row to itself, large enough to read.
-  if (steps.length > 2 && steps.every(s => s.frame === 'tv')) return [steps.slice(0, 1), steps.slice(1)]
-  const n = Math.ceil(wide(steps) / 5.5)
-  const each = Math.ceil(steps.length / n)
+/** Shares the pictures of one activity out over views: one wide screen, or a few narrow ones side by side. */
+function views(steps: Step[]) {
+  const each = Math.ceil(steps.length / Math.ceil(wide(steps) / 2.05))
 
-  return Array.from({ length: n }, (_, i) => steps.slice(i * each, (i + 1) * each))
+  return steps.length ? Array.from({ length: Math.ceil(steps.length / each) }, (_, i) => steps.slice(i * each, (i + 1) * each)) : [[]]
 }
 
-/** Everything we made for one event, one after the other, with the names at the side to jump between. */
-export default function EventStory({ items }: { items: Activity[] }) {
-  const root = useRef<HTMLDivElement>(null)
-  const [here, setHere] = useState(items[0]?.id)
-  const [turn, setTurn] = useState('')
+/** What the event was (the children), and everything we made for it as a list of names in groups. Visitors choose what they want to see; one thing shows at a time. */
+export default function EventStory({ items, children }: { items: Activity[]; children: React.ReactNode }) {
+  const list = items.map(a => ({ ...a, group: a.group ?? '', steps: a.steps.filter(s => s.image || s.clip) })).map(a => ({ ...a, views: views(a.steps) }))
+  const groups = [...new Set(list.map(a => a.group))]
+  const [[id, n], show] = useState<[string, number]>([list[0].id, 0])
+  const [turn, setTurn] = useState(0)
   const [at, setAt] = useState<number | null>(null)
-  const list = items.map(a => ({ ...a, steps: a.steps.filter(s => s.image || s.clip) }))
-  const all = list.flatMap(a => a.steps.map(s => ({ src: s.image, clip: s.clip, alt: `${a.title}: ${s.title}. ${s.text}` })))
-  const first = list.map((_, i) => list.slice(0, i).reduce((n, a) => n + a.steps.length, 0))
+  const touch = useRef(0)
+  const i = Math.max(0, list.findIndex(a => a.id === id))
+  const a = list[i]
+  const view = a.views[n] ?? a.views[0]
+  const clips = view.filter(s => s.clip)
 
+  const pick = (to: string, view = 0) => {
+    show([to, view])
+    setTurn(0)
+    history.replaceState(null, '', `#${to}`)
+  }
+  /** One view on or back; after the last view of an activity comes the next activity. */
+  const beside = (d: 1 | -1): [string, number] => {
+    if (a.views[n + d]) return [a.id, n + d]
+    const b = list[(i + d + list.length) % list.length]
+
+    return [b.id, d > 0 ? 0 : b.views.length - 1]
+  }
+  const go = (d: 1 | -1) => pick(...beside(d))
+
+  // Links from Home name an activity after the #.
   useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setHere(e.target.id)), { rootMargin: '-35% 0px -60% 0px' })
+    const read = () => {
+      const to = decodeURIComponent(location.hash.slice(1))
 
-    root.current!.querySelectorAll('.story > section').forEach(s => io.observe(s))
-
-    return () => io.disconnect()
-  }, [])
-
-  // One clip plays at a time. Those on screen take turns, so the eye has one thing to follow and scrolling stays smooth.
-  useEffect(() => {
-    const seen = new Set<string>()
-    let now = ''
-    const next = () => {
-      const l = [...seen].sort()
-
-      now = l[(l.indexOf(now) + 1) % l.length] ?? ''
-      setTurn(now)
+      if (items.some(o => o.id === to)) show([to, 0])
     }
-    const io = new IntersectionObserver(
-      es => {
-        es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete']((e.target as HTMLElement).dataset.clip!))
-        if (!seen.has(now)) next()
-      },
-      { threshold: 0.6 }
-    )
+    const first = requestAnimationFrame(read)
 
-    root.current!.querySelectorAll('[data-clip]').forEach(b => io.observe(b))
-    const t = setInterval(next, 5000)
+    addEventListener('hashchange', read)
 
     return () => {
-      io.disconnect()
-      clearInterval(t)
+      cancelAnimationFrame(first)
+      removeEventListener('hashchange', read)
     }
-  }, [])
+  }, [items])
+
+  // Clips side by side take turns, so there is one thing to follow.
+  useEffect(() => {
+    if (clips.length < 2) return
+    const t = setInterval(() => setTurn(v => v + 1), 5000)
+
+    return () => clearInterval(t)
+  }, [clips.length, id, n])
 
   return (
-    <div ref={root} className='wrap split'>
-      <nav className='index' aria-label='What we made'>
-        <ul>
-          {list.map(a => (
-            <li key={a.id}>
-              <a href={`#${a.id}`} aria-current={here === a.id ? 'true' : undefined}>
-                {a.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className='story'>
-        {list.map((a, i) => (
-          <section key={a.id} id={a.id} data-beside={(a.steps.length > 0 && wide(a.steps) < 1.8) || undefined}>
-            <header>
-              <h2>{a.title}</h2>
-              <p className='lead'>{a.line}</p>
-            </header>
-            {a.steps.length > 0 && (
-              <div className='shots'>
-                {rows(a.steps).map((r, n) => (
-                  <div key={n} style={{ '--sum': wide(r) } as React.CSSProperties}>
-                    {r.map(s => (
-                      <figure key={s.image + s.clip} style={{ '--shape': SHAPE[s.frame] } as React.CSSProperties}>
-                        <button data-clip={s.clip || undefined} aria-label={`Open: ${s.title}`} onClick={() => setAt(first[i] + a.steps.indexOf(s))}>
-                          <Clip src={s.clip} poster={s.image} alt='' play={turn === s.clip} />
-                        </button>
-                      </figure>
-                    ))}
-                  </div>
-                ))}
+    <div className='wrap made'>
+      <header>{children}</header>
+      <nav className='made-list' aria-label='What we made'>
+        {groups.map(g => {
+          const own = list.filter(o => o.group === g)
+          const open = a.group === g
+
+          return (
+            <section key={g} data-open={open || undefined}>
+              {g && (
+                <h2>
+                  <button aria-expanded={open} onClick={() => open || pick(own[0].id)}>
+                    {g}
+                    <Icon name='plus' />
+                  </button>
+                </h2>
+              )}
+              <div>
+                <ul inert={!open}>
+                  {own.map(o => (
+                    <li key={o.id}>
+                      <button aria-current={o.id === a.id ? 'true' : undefined} onPointerEnter={() => fetchSoon(o.views[0])} onClick={() => pick(o.id)}>
+                        {o.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            )}
-          </section>
-        ))}
+            </section>
+          )
+        })}
+      </nav>
+      <div className='made-show'>
+        <div
+          className='stage'
+          onTouchStart={e => (touch.current = e.touches[0].clientX)}
+          onTouchEnd={e => {
+            const d = e.changedTouches[0].clientX - touch.current
+
+            if (Math.abs(d) > 50) go(d < 0 ? 1 : -1)
+          }}
+        >
+          <div key={a.id + n} style={{ '--sum': wide(view), '--n': view.length } as React.CSSProperties}>
+            {view.map(s => (
+              <button key={s.image + s.clip} style={{ '--shape': SHAPE[s.frame] } as React.CSSProperties} aria-label={`Open: ${s.title}`} onClick={() => setAt(a.steps.indexOf(s))}>
+                <Clip src={s.clip} poster={s.image} alt='' now play={s.clip ? clips[turn % clips.length] === s : undefined} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className='made-bar'>
+          <p aria-live='polite'>
+            <strong>{a.title}</strong>
+            {a.line}
+          </p>
+          <button className='round' aria-label='Previous' onPointerEnter={() => fetchSoon(list.find(o => o.id === beside(-1)[0])?.views[beside(-1)[1]])} onClick={() => go(-1)}>
+            <Icon name='left' />
+          </button>
+          <button className='round' aria-label='Next' onPointerEnter={() => fetchSoon(list.find(o => o.id === beside(1)[0])?.views[beside(1)[1]])} onClick={() => go(1)}>
+            <Icon name='right' />
+          </button>
+        </div>
       </div>
-      <Viewer photos={all} at={at} setAt={setAt} />
+      <Viewer photos={a.steps.map(s => ({ src: s.image, clip: s.clip, alt: `${a.title}: ${s.title}. ${s.text}` }))} at={at} setAt={setAt} />
     </div>
   )
 }

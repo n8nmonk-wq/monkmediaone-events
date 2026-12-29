@@ -16,24 +16,21 @@ export default function EventView({ event: e, all }: { event: EventItem; all: Ev
             </Link>
           ))}
         </nav>
-        <div className='split'>
-          <p>
-            {e.place}
-            <br />
-            {e.dates}
-          </p>
-          <div>
-            <h1>
-              <span className='sr'>{e.title}. </span>
-              {e.line}
-            </h1>
-            {e.host && <p className='note'>Hosted by {e.host}</p>}
-          </div>
-        </div>
       </header>
-      <EventStory key={e.id} items={e.activities} />
-      <div className='wrap split'>
-        <Link className='link more' href={`/gallery#${e.id}`}>
+      <EventStory key={e.id} items={e.activities}>
+        <h1>
+          <span className='sr'>{e.title}. </span>
+          {e.line}
+        </h1>
+        <p className='note'>
+          {e.place}
+          <br />
+          {e.dates}
+        </p>
+      </EventStory>
+      <div className='wrap event-end'>
+        {e.host && <p className='note'>Hosted by {e.host}</p>}
+        <Link className='link' href={`/gallery#${e.id}`}>
           See photos from the event
           <Icon name='right' />
         </Link>
