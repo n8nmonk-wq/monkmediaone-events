@@ -4,14 +4,15 @@ import Icon from '@/components/Icon'
 import Moving from '@/components/Moving'
 import { getContent } from '@/lib/store'
 
-export const metadata: Metadata = { title: 'Software', description: 'Sign-up, entry, guest experiences and reports for events, made by Monk Media One.' }
+export const metadata: Metadata = { title: 'Experiences', description: 'Games, photo booths, quizzes and a smooth welcome, made for your event by Monk Media One.' }
 
-export default async function Software() {
+/** What guests can enjoy at any event, made to order. What we made for one event stands on that event's page. */
+export default async function Experiences() {
   const { page } = await getContent()
 
   return (
     <div className='wrap does'>
-      <h1>{page.softwareTitle.replaceAll('-', '-\u2060')}</h1>
+      <h1>{page.softwareTitle}</h1>
       {page.software.map((t, i) => (
         <section key={t.id} className='split'>
           <div className='does-say'>

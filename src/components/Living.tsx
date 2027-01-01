@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 import { film, FILM } from '@/lib/film'
 import { PIC, PICTURES, type SceneId } from '@/lib/pictures'
 
-/** A short film about one guest, which ends in the hall: a quiet grey drawing in which only our software is in colour, and alive. `onScene` says which scene is on, or nothing in the hall. With `focus` only that piece keeps its colour. */
+/** A short film of guests enjoying themselves, which ends in the hall: a quiet grey drawing in which only what we make for guests is in colour, and alive. `onScene` says which scene is on, or nothing in the hall. With `focus` only that piece keeps its colour. */
 export default function Living({ id, alt, focus, eager, onScene }: { id: SceneId; alt: string; focus?: string | null; eager?: boolean; onScene?: (scene: number | null) => void }) {
   const root = useRef<HTMLDivElement>(null)
   const only = useRef(focus)
@@ -62,7 +62,7 @@ export default function Living({ id, alt, focus, eager, onScene }: { id: SceneId
       g.drawImage(pics[id], 0, 90 * (1 - up))
       if (p < 0.8) glow.fill(0)
       pieces.forEach((piece, i) => {
-        const on = only.current ? only.current === piece.id : p > (piece.id === 'report' ? 0.6 : 0.95 + i * 0.22)
+        const on = only.current ? only.current === piece.id : p > 0.6 + i * 0.3
 
         glow[i] += ((on ? 1 : 0) - glow[i]) * (1 - Math.exp(-dt * 8))
         if (glow[i] < 0.01) return

@@ -1,5 +1,7 @@
-/** Line icons by the id of what they stand for: the parts of the Software page and our other websites. Shapes from Lucide (ISC licence). */
+/** Line icons by the id of what they stand for: the parts of the Experiences page and our other websites. Shapes from Lucide (ISC licence). */
 export const GLYPHS: Record<string, [tag: string, shape: Record<string, string>][]> = {
+  'your-theme': [['path',{'d':'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z'}],['circle',{'cx':'13.5','cy':'6.5','r':'.5','fill':'currentColor'}],['circle',{'cx':'17.5','cy':'10.5','r':'.5','fill':'currentColor'}],['circle',{'cx':'6.5','cy':'12.5','r':'.5','fill':'currentColor'}],['circle',{'cx':'8.5','cy':'7.5','r':'.5','fill':'currentColor'}]],
+  'your-brand': [['path',{'d':'M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528'}]],
   'event-website': [['circle',{'cx':'12','cy':'12','r':'10'}],['path',{'d':'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'}],['path',{'d':'M2 12h20'}]],
   'forms-that-change-with-the-guest': [['path',{'d':'M13 5h8'}],['path',{'d':'M13 12h8'}],['path',{'d':'M13 19h8'}],['path',{'d':'m3 17 2 2 4-4'}],['path',{'d':'m3 7 2 2 4-4'}]],
   'approval': [['circle',{'cx':'12','cy':'12','r':'10'}],['path',{'d':'m9 12 2 2 4-4'}]],

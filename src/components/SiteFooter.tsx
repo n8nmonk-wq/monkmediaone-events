@@ -26,7 +26,7 @@ export default function SiteFooter({ page }: { page: Page }) {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         const when = { trigger: '.foot-word', start: 'top bottom', end: 'bottom bottom', scrub: 0.4 }
 
-        gsap.from('.foot-word text', { yPercent: 45, stagger: 0.08, ease: 'power2.out', scrollTrigger: when })
+        gsap.from('.foot-word text', { yPercent: 45, ease: 'power2.out', scrollTrigger: when })
         gsap.from('.foot-word line', { strokeDashoffset: 1, stagger: 0.12, ease: 'power2.out', scrollTrigger: when })
       })
     },
@@ -64,10 +64,7 @@ export default function SiteFooter({ page }: { page: Page }) {
           )}
         </nav>
       </div>
-      <nav className='wrap foot-end' aria-label='Footer'>
-        <Link href='/events'>Events</Link>
-        <Link href='/software'>Software</Link>
-        <Link href='/gallery'>Gallery</Link>
+      <nav className='wrap foot-end' aria-label='Our other websites'>
         {page.sites.map(s => (
           <a key={s.id} href={s.url}>
             <Icon name={s.id in GLYPHS ? s.id : 'out'} />
@@ -79,23 +76,17 @@ export default function SiteFooter({ page }: { page: Page }) {
           Academy
         </a>
       </nav>
-      {/* The logo, as large as the page: three bars, then the name. */}
-      <svg className='foot-word' viewBox='0 188 1440 112' aria-hidden='true'>
-        <g>
-          <text x='227' y='290' textLength='400'>
-            MONK
+      {/* The logo, as wide as the page's text: three bars, then the name in one even line. */}
+      <div className='wrap'>
+        <svg className='foot-word' viewBox='0 192 1440 104' aria-hidden='true'>
+          <line pathLength='1' x1='9' y1='283' x2='85' y2='205' stroke='#ffc24f' />
+          <line pathLength='1' x1='48' y1='283' x2='124' y2='205' stroke='#5572f9' />
+          <line pathLength='1' x1='87' y1='283' x2='163' y2='205' stroke='#fd605f' />
+          <text x='204' y='290' textLength='1236'>
+            MONK MEDIA ONE
           </text>
-          <text x='668' y='290' textLength='430'>
-            MEDIA
-          </text>
-          <text x='1138' y='290' textLength='288'>
-            ONE
-          </text>
-        </g>
-        <line pathLength='1' x1='21' y1='288' x2='108' y2='198' stroke='#ffc24f' />
-        <line pathLength='1' x1='62' y1='288' x2='149' y2='198' stroke='#5572f9' />
-        <line pathLength='1' x1='101' y1='288' x2='188' y2='198' stroke='#fd605f' />
-      </svg>
+        </svg>
+      </div>
     </footer>
   )
 }

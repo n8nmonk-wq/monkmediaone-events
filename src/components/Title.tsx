@@ -44,13 +44,13 @@ function release(el: HTMLElement) {
   setTimeout(() => !el.dataset.on && el.querySelector('svg')?.remove(), 450)
 }
 
-function Letters({ text, from = 0 }: { text: string; from?: number }) {
-  let n = from
+function Letters({ text, mark }: { text: string; mark?: string }) {
+  let n = 0
 
   return text.split(' ').map((word, i) => (
     <span key={i}>
       {i > 0 && ' '}
-      <span className='tw'>
+      <span className={word === mark ? 'tw mark' : 'tw'}>
         {[...word].map((c, j) => (
           <span className='tc' key={j} data-ch={c} style={{ '--n': n++ } as CSSProperties}>
             <span>{c}</span>
@@ -61,16 +61,14 @@ function Letters({ text, from = 0 }: { text: string; from?: number }) {
   ))
 }
 
-/** The heading of the first screen: its letters rise into place and can be inspected one by one. Left alone, it inspects itself. With `strike`, that word is struck out and `instead` written in its place, over and over. */
-export default function Title({ text, strike, instead }: { text: string; strike?: string; instead?: string }) {
+/** The heading of the first screen: its letters rise into place and can be inspected one by one. Left alone, it inspects itself. The word `mark` is in blue. */
+export default function Title({ text, mark }: { text: string; mark?: string }) {
   const root = useRef<HTMLHeadingElement>(null)
-  const at = strike && instead ? text.indexOf(strike) : -1
 
   useEffect(() => {
     const el = root.current!
 
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const swap = el.querySelector<HTMLElement>('.swap')
     let [seen, held] = [false, false]
     let on: HTMLElement | null = null
     let step = 0
@@ -85,7 +83,7 @@ export default function Title({ text, strike, instead }: { text: string; strike?
       const next = (e.target as HTMLElement).closest<HTMLElement>('.tc')
 
       held = true
-      if (next && !next.closest('[data-off]')) pick(next)
+      if (next) pick(next)
     }
     const out = () => {
       held = false
@@ -98,32 +96,18 @@ export default function Title({ text, strike, instead }: { text: string; strike?
     }, { threshold: 0.3 })
     const walk = setInterval(() => {
       if (!seen || held) return
-      const all = [...el.querySelectorAll<HTMLElement>('.tc')].filter(c => !c.closest('.swap'))
+      const all = [...el.querySelectorAll<HTMLElement>('.tc')].filter(c => !c.closest('.mark'))
 
       // Every other beat rests, so that the heading stays easy to read.
       pick(step++ % 2 ? null : all[(step * 5 + 3) % all.length])
     }, 1300)
 
-    // software, struck out, experience, and round again
-    const stages: [string, number][] = [['old', 2400], ['strike', 900], ['new', 4200]]
-    let [stage, timer] = [0, 0]
-    const go = () => {
-      const [name, wait] = stages[stage++ % stages.length]
-
-      if (swap) swap.dataset.stage = name
-      timer = window.setTimeout(go, wait)
-    }
-
-    // Beside other words the place is as wide as the word in it.
-    swap?.querySelectorAll<HTMLElement>(':scope > span').forEach((w, i) => swap.style.setProperty(i ? '--new' : '--old', `${w.offsetWidth / parseFloat(getComputedStyle(w).fontSize)}em`))
-    if (swap) go()
     el.addEventListener('pointerover', over)
     el.addEventListener('pointerleave', out)
     io.observe(el)
 
     return () => {
       clearInterval(walk)
-      clearTimeout(timer)
       io.disconnect()
       if (on) release(on)
       el.removeEventListener('pointerover', over)
@@ -135,29 +119,7 @@ export default function Title({ text, strike, instead }: { text: string; strike?
     <h1 className='title' ref={root}>
       <span className='sr'>{text}</span>
       <span aria-hidden='true'>
-        {at < 0 ? (
-          <Letters text={text} />
-        ) : (
-          <>
-            <span className='part'>
-              <Letters text={text.slice(0, at).trim()} />
-            </span>
-            <span className='swap' data-stage='old'>
-              <span className='swap-old'>
-                <Letters text={strike!} />
-                <svg viewBox='0 0 100 10' preserveAspectRatio='none'>
-                  <path d='M1 6.4 C 22 3.4, 47 7.6, 68 4.6 S 92 4.4, 99 5.2' />
-                </svg>
-              </span>
-              <span className='swap-new'>
-                <Letters text={instead!} />
-              </span>
-            </span>
-            <span className='part'>
-              <Letters text={text.slice(at + strike!.length).trim()} from={at} />
-            </span>
-          </>
-        )}
+        <Letters text={text} mark={mark} />
       </span>
     </h1>
   )

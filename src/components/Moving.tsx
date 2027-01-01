@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from 'react'
 
+import { EVENT } from '@/lib/event-scenes'
 import { HOME } from '@/lib/home-scenes'
 import { SCENES } from '@/lib/scenes'
 
-const ALL = { ...SCENES, ...HOME }
+const ALL = { ...SCENES, ...HOME, ...EVENT }
 
 /** One drawing that shows a step instead of describing it. It moves only while it is on screen. */
 export default function Moving({ id, eager }: { id: string; eager?: boolean }) {

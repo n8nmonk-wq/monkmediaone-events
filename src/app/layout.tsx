@@ -11,7 +11,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRO
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: 'Monk Media One Events', template: '%s | Monk Media One Events' },
-  description: 'Monk Media One organises events and builds the software behind them, from the first invitation to the final report.',
+  description: 'Monk Media One organises events and makes the games, photo booths and experiences guests enjoy there.',
   openGraph: { siteName: 'Monk Media One Events', type: 'website', images: ['/brand/share.jpg'] },
   icons: { icon: '/brand/logo-512.png', apple: '/brand/apple-touch-icon.png' }
 }

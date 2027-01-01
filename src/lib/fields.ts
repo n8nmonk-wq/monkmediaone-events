@@ -26,38 +26,13 @@ const photos = (key: string, label: string, hint?: string): Field => ({
 
 const part: Field[] = [title, { key: 'text', label: 'One sentence', type: 'area' }]
 
-/** Something we made for an event: what it is, and pictures of how it works. */
+/** Something we made for an event: what it is, in a name and one line. */
 const activity: Field[] = [
   published,
   title,
-  { key: 'group', label: 'Group', type: 'text', hint: 'The heading it stands under, such as Games. Use the same word for all that belong together.' },
+  { key: 'group', label: 'Group', type: 'text', hint: 'The button it is found under on the event page, such as Games. Use the same word for all that belong together.' },
   { key: 'line', label: 'What it is', type: 'text' },
-  {
-    key: 'steps',
-    label: 'How it works, step by step',
-    type: 'list',
-    item: 'step',
-    title: 'title',
-    hint: 'The pictures are shown in this order when a visitor chooses the activity. The words appear when a picture is opened.',
-    fields: [
-      { key: 'title', label: 'Step', type: 'text' },
-      { key: 'text', label: 'What happens', type: 'area' },
-      {
-        key: 'frame',
-        label: 'Shown on',
-        type: 'choice',
-        options: [
-          { value: 'photo', label: 'Upright photo' },
-          { value: 'tv', label: 'Big screen' },
-          { value: 'kiosk', label: 'Upright kiosk' },
-          { value: 'phone', label: 'Phone' },
-          { value: 'laptop', label: 'Laptop' }
-        ]
-      },
-      { key: 'image', label: 'Picture', type: 'image' },
-      { key: 'clip', label: 'Clip', type: 'clip', hint: 'Optional. Address of a short silent MP4.' }
-    ]
-  }
+  { key: 'image', label: 'Picture', type: 'image', hint: 'Optional. Everything we have made so far has its own moving drawing; a new activity needs a picture here.' }
 ]
 
 export const sections: Record<Section, { label: string; item?: string; path: string; fields: Field[] }> = {
@@ -73,7 +48,7 @@ export const sections: Record<Section, { label: string; item?: string; path: str
       { key: 'host', label: 'Hosted by', type: 'text' },
       { key: 'line', label: 'One line', type: 'text', hint: 'Shown on Home and as the heading of the event page.' },
       { key: 'logo', label: 'Logo', type: 'image', hint: 'Shown on Home and at the top of the event pages. A PNG or WebP without a background looks best.' },
-      photos('covers', 'Cover photos', 'Shown first in the Gallery, and when someone shares the event’s link.'),
+      photos('covers', 'Cover photos', 'Shown first among the photos on the event page, and when someone shares the event’s link.'),
       {
         key: 'activities',
         label: 'Activities',
@@ -82,7 +57,7 @@ export const sections: Record<Section, { label: string; item?: string; path: str
         title: 'title',
         fields: activity
       },
-      photos('gallery', 'Gallery', 'Shown on the Gallery page with the cover photos.')
+      photos('gallery', 'Gallery', 'Shown at the end of the event page with the cover photos.')
     ]
   },
   page: {
@@ -90,28 +65,26 @@ export const sections: Record<Section, { label: string; item?: string; path: str
     path: '/',
     fields: [
       { key: 'homeTitle', label: 'Home heading', type: 'text', required: true },
-      { key: 'homeStrike', label: 'Word to strike out in the Home heading', type: 'text', hint: 'Exactly as it is written in the heading. Leave empty for a plain heading.' },
-      { key: 'homeInstead', label: 'Word written in its place', type: 'text' },
-      { key: 'homeText', label: 'Home text', type: 'area', hint: 'One short line.' },
+      { key: 'homeMark', label: 'Word of the Home heading in blue', type: 'text', hint: 'Exactly as it is written in the heading. Leave empty for a plain heading.' },
+      { key: 'homeText', label: 'Home text', type: 'area', hint: 'One short line. The words games, races and photo booths light up while the film shows them.' },
       { key: 'eventsTitle', label: 'Events heading', type: 'text' },
-      { key: 'softwareTitle', label: 'Software heading', type: 'text' },
+      { key: 'softwareTitle', label: 'Experiences heading', type: 'text' },
       {
         key: 'software',
-        label: 'Software page',
+        label: 'Experiences page',
         type: 'list',
         item: 'part',
         title: 'title',
-        hint: 'The four steps of that page. Their names, lines and lists can be changed; the moving drawings are fixed, and a fifth step has none.',
+        hint: 'The five parts of that page. Their names, lines and lists can be changed; the moving drawings are fixed, and a new part has none.',
         fields: [
           published,
           title,
-          { key: 'line', label: 'What we do there, in one line', type: 'text' },
+          { key: 'line', label: 'What guests get, in one line', type: 'text' },
           { key: 'parts', label: 'What it includes', type: 'list', item: 'part', title: 'title', hint: 'A few words each. A new one gets a tick as its icon.', fields: [title] }
         ]
       },
       { key: 'stepsTitle', label: 'Heading over how we work', type: 'text' },
       { key: 'steps', label: 'How we work, on Home', type: 'list', item: 'step', title: 'title', fields: part },
-      { key: 'galleryTitle', label: 'Gallery heading', type: 'text' },
       { key: 'contactTitle', label: 'Contact heading', type: 'text' },
       { key: 'contactText', label: 'Contact text', type: 'area' },
       { key: 'sitesTitle', label: 'Heading over our other websites', type: 'text' },

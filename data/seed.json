@@ -1,9 +1,8 @@
 {
   "page": {
-    "homeTitle": "We build the software your event runs on.",
-    "homeStrike": "software",
-    "homeInstead": "experience",
-    "homeText": "Registration, games and live reports. Everything in colour is ours.",
+    "homeTitle": "We build the experience your event runs on.",
+    "homeMark": "experience",
+    "homeText": "Games, races and photo booths that guests talk about long after.",
     "eventsTitle": "Events we’ve worked on",
     "contactTitle": "Tell us about your event.",
     "contactText": "",
@@ -13,68 +12,36 @@
     "instagram": "https://instagram.com/monkmediaone",
     "linkedin": "https://linkedin.com/company/monk-media-one",
     "youtube": "https://youtube.com/@monkmediaone9918",
-    "softwareTitle": "From the first sign-up to the final report",
+    "softwareTitle": "Experiences made for your event",
     "software": [
       {
-        "id": "signup",
-        "title": "Sign-up",
-        "line": "Guests register and get their pass.",
+        "id": "custom",
+        "title": "Made to fit",
+        "line": "The same ride can cross open country, a city at night or space. You choose.",
         "published": true,
         "parts": [
           {
-            "id": "event-website",
-            "title": "Event website"
+            "id": "your-theme",
+            "title": "Your theme"
           },
           {
-            "id": "forms-that-change-with-the-guest",
-            "title": "Forms that change with the guest"
-          },
-          {
-            "id": "approval",
-            "title": "Approval"
-          },
-          {
-            "id": "one-guest-list",
-            "title": "One guest list"
-          },
-          {
-            "id": "passes-and-badges",
-            "title": "Passes and badges"
-          }
-        ]
-      },
-      {
-        "id": "entry",
-        "title": "Entry",
-        "line": "They scan it and walk in.",
-        "published": true,
-        "parts": [
-          {
-            "id": "scan-with-a-phone",
-            "title": "Scan with a phone"
-          },
-          {
-            "id": "a-clear-yes-or-no",
-            "title": "A clear yes or no"
+            "id": "your-brand",
+            "title": "Your brand"
           },
           {
             "id": "areas",
-            "title": "Areas"
+            "title": "Your venue"
           },
           {
-            "id": "one-pass-one-entry",
-            "title": "One pass, one entry"
-          },
-          {
-            "id": "staff-accounts",
-            "title": "Staff accounts"
+            "id": "something-new",
+            "title": "Your own idea"
           }
         ]
       },
       {
         "id": "join",
-        "title": "Experiences",
-        "line": "They play, vote and take part.",
+        "title": "Play together",
+        "line": "Guests race, jump, answer and pose, and friends cheer them on.",
         "published": true,
         "parts": [
           {
@@ -86,48 +53,72 @@
             "title": "Movement games"
           },
           {
-            "id": "3d-games",
-            "title": "3D games"
-          },
-          {
             "id": "live-quiz",
-            "title": "Live quiz"
+            "title": "Live quizzes"
           },
           {
             "id": "ai-photo-booth",
-            "title": "AI photo booth"
+            "title": "Photo booths"
           },
           {
             "id": "walls-and-touch-screens",
-            "title": "Walls and touch screens"
+            "title": "Touch screens"
+          }
+        ]
+      },
+      {
+        "id": "signup",
+        "title": "A warm welcome",
+        "line": "Someone expects them, and their badge is ready.",
+        "published": true,
+        "parts": [
+          {
+            "id": "event-website",
+            "title": "Event website"
           },
           {
-            "id": "meeting-booking",
-            "title": "Meeting booking"
+            "id": "forms-that-change-with-the-guest",
+            "title": "Easy sign-up"
           },
           {
-            "id": "something-new",
-            "title": "Something new"
+            "id": "passes-and-badges",
+            "title": "Passes and badges"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "title": "Straight in",
+        "line": "One scan at the gate and the event begins.",
+        "published": true,
+        "parts": [
+          {
+            "id": "scan-with-a-phone",
+            "title": "Scan with a phone"
+          },
+          {
+            "id": "one-pass-one-entry",
+            "title": "One pass, one entry"
+          },
+          {
+            "id": "staff-accounts",
+            "title": "Guest-only areas"
           }
         ]
       },
       {
         "id": "report",
-        "title": "Report",
-        "line": "You see it all as it happens.",
+        "title": "You enjoy it too",
+        "line": "Watch the day unfold, and keep the numbers afterwards.",
         "published": true,
         "parts": [
           {
             "id": "sign-ups-and-arrivals",
-            "title": "Sign-ups and arrivals"
+            "title": "Who came"
           },
           {
             "id": "what-people-did",
-            "title": "What people did"
-          },
-          {
-            "id": "meetings",
-            "title": "Meetings"
+            "title": "What they enjoyed"
           },
           {
             "id": "live-on-the-day",
@@ -136,7 +127,6 @@
         ]
       }
     ],
-    "galleryTitle": "Gallery",
     "address": "1239, Sun Gravitas, Shyamal Cross Road, Ahmedabad, Gujarat 380015",
     "hours": "Monday to Saturday, 10 am to 7 pm",
     "sitesTitle": "Our other websites",
@@ -218,58 +208,12 @@
           "id": "ai-photo-booth",
           "title": "AI photo booth",
           "line": "Takes your photo and places you at a landmark in Ahmedabad.",
-          "steps": [
-            {
-              "title": "Start",
-              "text": "Choose a language and start.",
-              "frame": "kiosk",
-              "image": "/screens/asf-booth-start.webp",
-              "clip": ""
-            },
-            {
-              "title": "Choose a place",
-              "text": "Twenty places in Ahmedabad, on one map.",
-              "frame": "kiosk",
-              "image": "/screens/asf-booth-places.webp",
-              "clip": ""
-            },
-            {
-              "title": "Learn while you wait",
-              "text": "The lake was finished in 1451. The screen tells you so while your picture is made.",
-              "frame": "photo",
-              "image": "/photos/asf-booth.webp",
-              "clip": ""
-            },
-            {
-              "title": "Your picture",
-              "text": "Kankaria Lake, its little red train, and you. Scan the code and keep it.",
-              "frame": "photo",
-              "image": "/photos/asf-booth-screen.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         },
         {
           "id": "pedal-surge",
           "title": "Pedal Surge",
           "line": "Two people race each other on real bikes.",
-          "steps": [
-            {
-              "title": "The race stand",
-              "text": "Two bikes, one screen, in the festival’s purple and orange.",
-              "frame": "photo",
-              "image": "/photos/asf-pedal.webp",
-              "clip": ""
-            },
-            {
-              "title": "Visitors at the stand",
-              "text": "People film their friends, then take the next turn.",
-              "frame": "photo",
-              "image": "/photos/asf-pedal-crowd.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         }
       ],
@@ -309,7 +253,7 @@
       "place": "Mahatma Mandir, Gandhinagar",
       "dates": "10 and 11 December 2026",
       "host": "SSIP, i-Hub Gujarat, GKS and the Education Department, Government of Gujarat",
-      "line": "Registration, games, a live quiz and meeting booking for a two-⁠day startup event.",
+      "line": "Games, a live quiz, a photo booth and meeting booking for a two-⁠day startup event.",
       "covers": [
         {
           "src": "/photos/venue-outside.webp",
@@ -329,395 +273,87 @@
       ],
       "activities": [
         {
-          "id": "registration",
-          "title": "Website and registration",
-          "group": "Arrival",
-          "line": "The event website and sign-up form.",
-          "steps": [
-            {
-              "title": "The event website",
-              "text": "Programme, tracks, venue and a clock counting down.",
-              "frame": "laptop",
-              "image": "/screens/event-site.webp",
-              "clip": ""
-            },
-            {
-              "title": "A form that knows who you are",
-              "text": "Startup, investor, mentor or official: the questions follow.",
-              "frame": "phone",
-              "image": "/screens/register-phone.webp",
-              "clip": ""
-            },
-            {
-              "title": "A sorted guest list",
-              "text": "By kind of guest, with repeats flagged. Shown here with sample guests.",
-              "frame": "laptop",
-              "image": "/screens/guest-list.webp",
-              "clip": ""
-            }
-          ],
-          "published": true
-        },
-        {
-          "id": "registration-desk",
-          "title": "Registration desk",
-          "group": "Arrival",
-          "line": "Staff find a guest and print the badge.",
-          "steps": [
-            {
-              "title": "The registration desk",
-              "text": "Find a guest, print the badge or replace a lost one. Names here are samples.",
-              "frame": "tv",
-              "image": "/screens/desk.webp",
-              "clip": ""
-            }
-          ],
-          "published": true
-        },
-        {
-          "id": "gate-security",
-          "title": "Gate security",
-          "group": "Arrival",
-          "line": "Guards scan each pass at the door.",
-          "steps": [
-            {
-              "title": "Scan",
-              "text": "The guard signs in for one area and points a phone at the pass.",
-              "frame": "phone",
-              "image": "/screens/gate-scan.webp",
-              "clip": ""
-            },
-            {
-              "title": "Allowed",
-              "text": "Green, with the name and the kind of guest. Shown with a sample guest.",
-              "frame": "phone",
-              "image": "/screens/gate-allowed.webp",
-              "clip": ""
-            },
-            {
-              "title": "Not allowed",
-              "text": "Red, when the pass does not open this area.",
-              "frame": "phone",
-              "image": "/screens/gate-refused.webp",
-              "clip": ""
-            }
-          ],
-          "published": true
-        },
-        {
           "id": "pedal-surge",
           "title": "Pedal Surge",
-          "group": "Games",
           "line": "Two people race each other on real bikes.",
-          "published": true,
-          "steps": [
-            {
-              "title": "Scan and join",
-              "text": "Each bike has its own code. Scan it, type a name, tap ready.",
-              "frame": "phone",
-              "image": "/screens/race-phone.webp",
-              "clip": ""
-            },
-            {
-              "title": "Ride",
-              "text": "Sensors on both bikes read every turn of the pedals.",
-              "frame": "photo",
-              "image": "/photos/pedal-duo.webp",
-              "clip": ""
-            },
-            {
-              "title": "Watch it live",
-              "text": "Speed, power and energy reach the screen as they happen. Most energy wins.",
-              "frame": "tv",
-              "image": "/screens/race.webp",
-              "clip": "/screens/race.mp4"
-            }
-          ]
+          "published": true
         },
         {
           "id": "phygital-arena",
           "title": "Phygital Arena",
-          "group": "Games",
           "line": "Games you play by moving your body.",
-          "published": true,
-          "steps": [
-            {
-              "title": "Raise both hands",
-              "text": "That starts the game. Point at the one you want.",
-              "frame": "photo",
-              "image": "/clips/choose-game.webp",
-              "clip": ""
-            },
-            {
-              "title": "Goal Keeper",
-              "text": "Dive for the ball. Each game lasts thirty seconds.",
-              "frame": "photo",
-              "image": "/clips/goalkeeper.webp",
-              "clip": "/clips/goalkeeper.mp4"
-            },
-            {
-              "title": "Fruit Slicer",
-              "text": "Hit the fruit before it lands.",
-              "frame": "photo",
-              "image": "/clips/fruit.webp",
-              "clip": "/clips/fruit.mp4"
-            },
-            {
-              "title": "Beat Boxer",
-              "text": "Punch when the music tells you to.",
-              "frame": "photo",
-              "image": "/clips/beat-boxer.webp",
-              "clip": "/clips/beat-boxer.mp4"
-            },
-            {
-              "title": "Sky Glider",
-              "text": "Arms out like wings. Lean to turn.",
-              "frame": "photo",
-              "image": "/photos/sky-glider.webp",
-              "clip": ""
-            }
-          ]
+          "published": true
         },
         {
           "id": "active-charge",
           "title": "Active Charge Arena",
-          "group": "Games",
           "line": "A running game on two floor pads.",
-          "published": true,
-          "steps": [
-            {
-              "title": "Step on and run",
-              "text": "Two pads, side by side in the courtyard.",
-              "frame": "photo",
-              "image": "/clips/charge.webp",
-              "clip": "/clips/charge.mp4"
-            }
-          ]
+          "published": true
         },
         {
           "id": "future-founder-score",
           "title": "Future Founder",
-          "group": "Games",
           "line": "A 3D game where you run a startup and make 15 decisions.",
-          "steps": [
-            {
-              "title": "Start",
-              "text": "Players choose English, Gujarati or Hindi and tap to begin.",
-              "frame": "tv",
-              "image": "/screens/founder-start.webp",
-              "clip": ""
-            },
-            {
-              "title": "Walk through your company",
-              "text": "Five departments, each with its own head to meet.",
-              "frame": "tv",
-              "image": "/clips/founder-game.webp",
-              "clip": "/clips/founder-game.mp4"
-            },
-            {
-              "title": "Make the decision",
-              "text": "Each answer raises or lowers what the company is worth.",
-              "frame": "tv",
-              "image": "/screens/founder-ask.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         },
         {
           "id": "build-your-startup",
           "title": "Build your startup",
-          "group": "Games",
           "line": "A four-minute game about starting a company.",
-          "steps": [
-            {
-              "title": "Meet Rocky",
-              "text": "Your co-founder for the next four minutes.",
-              "frame": "tv",
-              "image": "/screens/build-start.webp",
-              "clip": ""
-            },
-            {
-              "title": "Choose an industry",
-              "text": "Eight to pick from, each with real problems to solve.",
-              "frame": "tv",
-              "image": "/screens/build-industry.webp",
-              "clip": ""
-            },
-            {
-              "title": "Name it and launch",
-              "text": "Then make the calls that decide how far it grows.",
-              "frame": "tv",
-              "image": "/screens/build-name.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         },
         {
           "id": "live-quiz",
           "title": "Live quiz",
-          "group": "Around the venue",
           "line": "The whole hall answers from their phones.",
-          "published": true,
-          "steps": [
-            {
-              "title": "The question goes up",
-              "text": "The host opens it on the main screen and the clock starts.",
-              "frame": "photo",
-              "image": "/photos/quiz-question.webp",
-              "clip": ""
-            },
-            {
-              "title": "Every phone answers",
-              "text": "No app to install. People play from their seats.",
-              "frame": "photo",
-              "image": "/clips/quiz.webp",
-              "clip": "/clips/quiz.mp4"
-            }
-          ]
+          "published": true
         },
         {
           "id": "ai-photo-booth",
           "title": "AI photo booth",
-          "group": "Around the venue",
           "line": "Takes your photo and places you somewhere in Gujarat.",
-          "published": true,
-          "steps": [
-            {
-              "title": "Step up",
-              "text": "One button to begin, in the language you prefer.",
-              "frame": "kiosk",
-              "image": "/screens/booth-start.webp",
-              "clip": ""
-            },
-            {
-              "title": "Choose a region",
-              "text": "The map opens Gujarat, city by city.",
-              "frame": "kiosk",
-              "image": "/screens/booth-map.webp",
-              "clip": ""
-            },
-            {
-              "title": "Pick the view",
-              "text": "The portrait is ready in about 12.5 seconds. Scan the code to take it home.",
-              "frame": "kiosk",
-              "image": "/screens/booth-places.webp",
-              "clip": ""
-            },
-            {
-              "title": "Choose a backdrop",
-              "text": "Visitors pick where they want to be.",
-              "frame": "photo",
-              "image": "/clips/booth-backdrop.webp",
-              "clip": "/clips/booth-backdrop.mp4"
-            },
-            {
-              "title": "See the picture",
-              "text": "It appears on the big screen.",
-              "frame": "photo",
-              "image": "/clips/booth-result.webp",
-              "clip": "/clips/booth-result.mp4"
-            }
-          ]
+          "published": true
         },
         {
           "id": "innovation-wall",
           "title": "Gujarat Innovation Wall",
-          "group": "Around the venue",
           "line": "186 startups on one map.",
-          "steps": [
-            {
-              "title": "The big wall",
-              "text": "Every startup by city and sector, with one in the spotlight at a time.",
-              "frame": "tv",
-              "image": "/screens/wall.webp",
-              "clip": ""
-            },
-            {
-              "title": "The tablet in front",
-              "text": "Pick a sector or a city on the tablet and explore from there.",
-              "frame": "laptop",
-              "image": "/screens/wall-tablet.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         },
         {
           "id": "digital-library",
           "title": "Digital library",
-          "group": "Around the venue",
           "line": "Official books to read on a touch screen.",
-          "steps": [
-            {
-              "title": "Touch and read",
-              "text": "Swipe a corner and the page turns.",
-              "frame": "tv",
-              "image": "/screens/library.webp",
-              "clip": ""
-            }
-          ],
+          "published": true
+        },
+        {
+          "id": "registration",
+          "title": "Website and registration",
+          "line": "The event website and sign-up form.",
+          "published": true
+        },
+        {
+          "id": "registration-desk",
+          "title": "Registration desk",
+          "line": "Staff find a guest and print the badge.",
+          "published": true
+        },
+        {
+          "id": "gate-security",
+          "title": "Gate security",
+          "line": "Guards scan each pass at the door.",
           "published": true
         },
         {
           "id": "b2b-meetings",
           "title": "B2B meetings portal",
-          "group": "Meetings",
           "line": "Founders book meetings with mentors and investors.",
-          "steps": [
-            {
-              "title": "Find people to meet",
-              "text": "Search by name, sector or role, then book. Names here are samples.",
-              "frame": "tv",
-              "image": "/screens/b2b-people.webp",
-              "clip": ""
-            },
-            {
-              "title": "Your day",
-              "text": "Meetings, requests and free hours in one place.",
-              "frame": "tv",
-              "image": "/screens/b2b-day.webp",
-              "clip": ""
-            },
-            {
-              "title": "Request a meeting",
-              "text": "Choose in person or online, then a time that suits both.",
-              "frame": "tv",
-              "image": "/screens/b2b-request.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         },
         {
           "id": "organiser-view",
           "title": "The organisers’ view",
-          "group": "Meetings",
           "line": "Organisers follow every meeting request.",
-          "steps": [
-            {
-              "title": "Event overview",
-              "text": "Meetings booked, startups taking part and requests over time.",
-              "frame": "tv",
-              "image": "/screens/admin-overview.webp",
-              "clip": ""
-            },
-            {
-              "title": "Participants",
-              "text": "Everyone who can take part, with their role and status. Names here are samples.",
-              "frame": "tv",
-              "image": "/screens/admin-people.webp",
-              "clip": ""
-            },
-            {
-              "title": "Reports",
-              "text": "Fourteen reports, from the schedule to attendance.",
-              "frame": "tv",
-              "image": "/screens/admin-reports.webp",
-              "clip": ""
-            }
-          ],
           "published": true
         }
       ],

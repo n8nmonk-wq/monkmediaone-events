@@ -11,8 +11,7 @@ import type { Page } from '@/lib/types'
 
 const links = [
   { href: '/events', label: 'Events' },
-  { href: '/software', label: 'Software' },
-  { href: '/gallery', label: 'Gallery' }
+  { href: '/experiences', label: 'Experiences' }
 ]
 
 export default function SiteHeader({ page }: { page: Page }) {

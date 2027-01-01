@@ -1,14 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { useState } from 'react'
 
-import Heading from '@/components/Heading'
 import Clip from '@/components/Clip'
 import Viewer from '@/components/Viewer'
 import type { Photo } from '@/lib/types'
-
-type Pin = Photo & { album: string }
 
 /** Upright pictures are cut to different heights, so that the columns never line up. */
 const TALL = [1.62, 1.2, 1.4, 1, 1.75, 1.3, 1.5]
@@ -36,50 +32,19 @@ function columns(talls: number[], n: number) {
   return at
 }
 
-/** Photos and clips in columns of uneven heights. With a title they can be narrowed down to one event. */
-export default function Pins({ title, albums = [], photos }: { title?: string; albums?: { id: string; title: string }[]; photos: Pin[] }) {
-  const [only, setOnly] = useState('')
+/** Photos and clips in columns of uneven heights. Each opens large. */
+export default function Pins({ photos }: { photos: Photo[] }) {
   const [at, setAt] = useState<number | null>(null)
-  const shown = only ? photos.filter(p => p.album === only) : photos
   let upright = 0
-  const talls = shown.map(p => (p.wide ? 0.72 : TALL[upright++ % TALL.length]) * 20)
+  const talls = photos.map(p => (p.wide ? 0.72 : TALL[upright++ % TALL.length]) * 20)
   const [two, three, four] = [2, 3, 4].map(n => columns(talls, n))
 
-  useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1))
-
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
-    if (albums.some(a => a.id === id)) setOnly(id)
-  }, [albums])
-
-  const show = (id: string) => {
-    const set = () => flushSync(() => setOnly(id))
-
-    history.replaceState(null, '', id ? `#${id}` : location.pathname)
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(set)
-    else set()
-  }
-
   return (
-    <section className='wrap pins'>
-      {title && (
-        <header>
-          <Heading as='h1' text={title} move='focus' />
-          {albums.length > 1 && (
-            <div>
-              {[{ id: '', title: 'All' }, ...albums].map(a => (
-                <button key={a.id} aria-pressed={only === a.id} onClick={() => show(a.id)}>
-                  {a.title}
-                </button>
-              ))}
-            </div>
-          )}
-        </header>
-      )}
+    <div className='pins'>
       <div className='pins-box'>
         <ul>
-          {shown.map((p, i) => (
-            <li key={p.album + p.src} style={{ '--c2': two[i][0], '--s2': two[i][1], '--c3': three[i][0], '--s3': three[i][1], '--c4': four[i][0], '--s4': four[i][1], viewTransitionName: title ? `pin-${photos.indexOf(p)}` : undefined } as React.CSSProperties}>
+          {photos.map((p, i) => (
+            <li key={p.src} style={{ '--c2': two[i][0], '--s2': two[i][1], '--c3': three[i][0], '--s3': three[i][1], '--c4': four[i][0], '--s4': four[i][1]} as React.CSSProperties}>
               <button aria-label={`Open: ${p.alt}`} onClick={() => setAt(i)}>
                 <Clip src={p.clip ?? ''} poster={p.src} alt='' />
               </button>
@@ -87,7 +52,7 @@ export default function Pins({ title, albums = [], photos }: { title?: string; a
           ))}
         </ul>
       </div>
-      <Viewer photos={shown} at={at} setAt={setAt} />
-    </section>
+      <Viewer photos={photos} at={at} setAt={setAt} />
+    </div>
   )
 }

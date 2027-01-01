@@ -11,25 +11,26 @@ export default async function Home() {
 
   return (
     <>
-      <Opening title={page.homeTitle} strike={page.homeStrike} instead={page.homeInstead} text={page.homeText} />
+      <Opening title={page.homeTitle} mark={page.homeMark} text={page.homeText} />
       {events.length > 0 && (
         <section className='wrap block'>
           <Heading text={page.eventsTitle} move='rise' />
           <div className='shown'>
             {events.map(e => (
               <Link key={e.id} href={`/events/${e.id}`}>
-                <Moving id={e.id} />
+                {e.logo && <img src={e.logo} alt='' loading='lazy' />}
                 <div>
-                  <h3>{e.logo ? <img src={e.logo} alt={e.title} loading='lazy' /> : e.title}</h3>
+                  <h3>{e.title}</h3>
                   <p className='note'>
                     {e.place}
                     <br />
                     {e.dates}
                   </p>
-                  <span className='round'>
-                    <Icon name='right' />
-                  </span>
                 </div>
+                <Moving id={e.id} />
+                <span className='round'>
+                  <Icon name='right' />
+                </span>
               </Link>
             ))}
           </div>

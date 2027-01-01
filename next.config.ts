@@ -7,10 +7,14 @@ const config: NextConfig = {
   images: { unoptimized: true },
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
   async redirects() {
-    return [{ source: '/builds', destination: '/software', permanent: true }]
+    return [
+      { source: '/gallery', destination: '/events', permanent: true },
+      { source: '/software', destination: '/experiences', permanent: true },
+      { source: '/builds', destination: '/experiences', permanent: true }
+    ]
   },
   async headers() {
-    return ['/clips/:f*', '/photos/:f*', '/reels-media/:f*', '/screens/:f*', '/brand/:f*'].map(source => ({ source, headers: immutable }))
+    return ['/clips/:f*', '/photos/:f*', '/reels-media/:f*', '/brand/:f*'].map(source => ({ source, headers: immutable }))
   }
 }
 

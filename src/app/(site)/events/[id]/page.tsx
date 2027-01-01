@@ -2,18 +2,18 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import EventView from '@/components/EventView'
-import { getContent } from '@/lib/store'
+import { getShown } from '@/lib/store'
 
 type Props = { params: Promise<{ id: string }> }
 
 export async function generateStaticParams() {
-  return (await getContent()).events.filter(e => e.activities.length).map(e => ({ id: e.id }))
+  return (await getShown()).map(e => ({ id: e.id }))
 }
 
 async function find(params: Props['params']) {
   const { id } = await params
 
-  return (await getContent()).events.find(e => e.id === id && e.activities.length)
+  return (await getShown()).find(e => e.id === id)
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -27,5 +27,5 @@ export default async function EventPage({ params }: Props) {
 
   if (!e) notFound()
 
-  return <EventView event={e} all={(await getContent()).events.filter(o => o.activities.length)} />
+  return <EventView event={e} all={await getShown()} />
 }

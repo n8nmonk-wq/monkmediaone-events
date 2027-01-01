@@ -64,8 +64,16 @@ export const getAll = cache(async (): Promise<Content> => {
   const all = { ...first, ...(await readLive()) }
   // A page saved before a field existed still gets that field from the seed.
   const page = { ...first.page, ...all.page }
-  // A software list saved for an earlier version of that page does not fit this one; then the seed's own is used.
-  const software = page.software?.some(t => t.id === 'signup') ? page.software : first.page.software
+  // A page saved when the heading still struck out one word for another: the new word stays.
+  const old = all.page as { homeStrike?: string; homeInstead?: string }
+
+  if (old.homeStrike && old.homeInstead) page.homeTitle = page.homeTitle.replace(old.homeStrike, (page.homeMark = old.homeInstead))
+  if (page.homeText === 'Registration, games and live reports. Everything in colour is ours.') page.homeText = first.page.homeText
+  // A list saved when the Experiences page was still about software does not fit it, and neither does its heading; then the seed's own are used.
+  const fits = page.software?.some(t => t.id === 'custom')
+  const software = fits ? page.software : first.page.software
+
+  if (!fits) page.softwareTitle = first.page.softwareTitle
   const parts = (id: string) => first.page.software.find(t => t.id === id)?.parts ?? []
 
   return { ...all, page: { ...page, software: software.map(t => ({ ...t, parts: t.parts ?? parts(t.id) })) } }
@@ -81,6 +89,9 @@ export const getContent = cache(async (): Promise<Content> => {
     events: live(events).map(e => ({ ...e, activities: live(e.activities) }))
   }
 })
+
+/** The events that have a page of their own, the one we made the most for first. */
+export const getShown = async () => (await getContent()).events.filter(e => e.activities.length).sort((a, b) => b.activities.length - a.activities.length)
 
 export async function saveSection<K extends Section>(section: K, data: Content[K]) {
   if (sql) {

@@ -1,4 +1,4 @@
-/** The four moving drawings of the Software page. Each is a still picture; what our software does in it is drawn on top. */
+/** Four of the moving drawings of the Experiences page. Each is a still picture; what our software does in it is drawn on top. */
 export type Draw = CanvasRenderingContext2D
 type Pics = Record<string, HTMLImageElement>
 export type Now = { g: Draw; t: number; pics: Pics }
@@ -270,7 +270,7 @@ function report({ g, t }: Now) {
   })
 }
 
-/** By the id of the step on the Software page */
+/** By the id of the part on the Experiences page */
 export const SCENES: Record<string, Scene> = {
   signup: {
     w: 1200, h: 660, x: 200, y: 60, files: ['signup', 'pass', 'hand'], draw: signup,

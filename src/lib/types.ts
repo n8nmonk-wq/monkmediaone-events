@@ -1,21 +1,16 @@
-export type Frame = 'tv' | 'laptop' | 'kiosk' | 'phone' | 'photo'
-
-export type Step = { title: string; text: string; frame: Frame; image: string; clip: string }
-
 export type Activity = {
   id: string
   title: string
-  /** The heading it stands under on the event page */
-  group?: string
   line: string
-  steps: Step[]
+  /** Shown in place of our drawing, or when there is none for this id */
+  image?: string
   published: boolean
 }
 
 /** A photo, or a short clip with the photo as its first picture. */
 export type Photo = { src: string; alt: string; wide?: boolean; clip?: string }
 
-/** One part of an event that our software looks after. */
+/** One part of the Experiences page. */
 export type Tool = { id: string; title: string; line: string; parts: { id: string; title: string }[]; published: boolean }
 
 /** A heading with one sentence. */
@@ -40,15 +35,15 @@ export type EventItem = {
 
 export type Page = {
   homeTitle: string
-  homeStrike: string
-  homeInstead: string
+  /** The word of the heading in blue */
+  homeMark: string
   homeText: string
   eventsTitle: string
+  /** The Experiences page; both keep the names they were first saved under. */
   softwareTitle: string
   software: Tool[]
   stepsTitle: string
   steps: Part[]
-  galleryTitle: string
   contactTitle: string
   contactText: string
   sitesTitle: string

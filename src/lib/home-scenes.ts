@@ -1,4 +1,4 @@
-/** The drawings of the Home page: one for each event, and one for each step of working with us. Characters are cut-outs; everything else is drawn here. */
+/** The drawings of the Home page, one for each event and one for each step of working with us, and the first of the Experiences page. Characters are cut-outs; everything else is drawn here. */
 import { bar, during, ease, GREEN, inside, span, type Draw, type Now, type Scene } from '@/lib/scenes'
 
 export const INK = '#1b1c22'
@@ -41,6 +41,178 @@ export function pop(g: Draw, x: number, y: number, k: number, draw: () => void) 
   g.restore()
 }
 
+/** A tick in a circle */
+export function tick(g: Draw, x: number, y: number, r: number, k: number, back = GREEN, line = '#fff') {
+  pop(g, x, y, k, () => {
+    g.fillStyle = back
+    g.beginPath()
+    g.arc(0, 0, r, 0, 7)
+    g.fill()
+    g.strokeStyle = line
+    g.lineWidth = r * 0.2
+    g.lineCap = g.lineJoin = 'round'
+    g.beginPath()
+    g.moveTo(-r * 0.4, r * 0.04)
+    g.lineTo(-r * 0.1, r * 0.34)
+    g.lineTo(r * 0.44, -r * 0.3)
+    g.stroke()
+  })
+}
+/** Arrives a little too big, then settles */
+export const spring = (k: number) => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2
+
+/** A row of soft hills that slides to the left for ever */
+function hills(g: Draw, t: number, speed: number, x: number, w: number, foot: number, tall: number, wide: number, end: number, color: string) {
+  const off = (t * speed) % wide
+
+  g.fillStyle = color
+  g.beginPath()
+  g.moveTo(x, end)
+  for (let i = x; i <= x + w + 12; i += 12) g.lineTo(i, foot - tall * (0.5 + 0.5 * Math.sin(((i + off) / wide) * Math.PI * 2)))
+  g.lineTo(x + w + 12, end)
+  g.fill()
+}
+/** Open country under a few clouds. With `road` there is a road in front; at speed 0 it is a still view. */
+export function land(g: Draw, t: number, x: number, y: number, w: number, h: number, speed = 1, road = true) {
+  const k = h / 600
+
+  g.fillStyle = '#d3dcff'
+  g.fillRect(x, y, w, h)
+  g.fillStyle = '#fff'
+  ;[[0.18, 0.17, 1], [0.6, 0.26, 0.75], [0.95, 0.13, 0.9]].forEach(([cx, cy, size]) => {
+    const far = w + 300 * k
+    const px = x - 150 * k + (((cx * far - t * 26 * speed * k) % far) + far) % far
+    const s = size * k
+
+    g.beginPath()
+    g.ellipse(px, y + cy * h + 22 * s, 92 * s, 24 * s, 0, 0, 7)
+    g.ellipse(px - 26 * s, y + cy * h, 36 * s, 34 * s, 0, 0, 7)
+    g.ellipse(px + 24 * s, y + cy * h + 4 * s, 30 * s, 26 * s, 0, 0, 7)
+    g.fill()
+  })
+  hills(g, t, 60 * speed * k, x, w, y + h * 0.74, 150 * k, 720 * k, y + h, '#a9b9fb')
+  hills(g, t, 150 * speed * k, x, w, y + h * 0.9, 130 * k, 560 * k, y + h, GOLD)
+  if (!road) return
+  g.fillStyle = '#2a2c36'
+  g.fillRect(x, y + h * 0.86, w, h * 0.14)
+  g.fillStyle = '#fff'
+  for (let i = -((t * 420 * speed * k) % (170 * k)); i < w; i += 170 * k) g.fillRect(x + i, y + h * 0.925, 92 * k, 9 * k)
+}
+/** A rider whose wheels turn; (x, y) is the corner of the picture, `w` its width. */
+export function bike(g: Draw, pic: HTMLImageElement, x: number, y: number, w: number, t: number, wheel = '#d5cdfb') {
+  const k = w / 1377
+
+  ;[337, 1150].forEach(wx => {
+    g.save()
+    g.translate(x + wx * k, y + 775 * k)
+    g.fillStyle = wheel
+    g.beginPath()
+    g.arc(0, 0, 205 * k, 0, 7)
+    g.fill()
+    g.rotate(t * 6.5)
+    g.strokeStyle = '#fff'
+    g.lineWidth = 8 * k
+    for (let i = 0; i < 6; i++) {
+      g.rotate(Math.PI / 6)
+      g.beginPath()
+      g.moveTo(-200 * k, 0)
+      g.lineTo(200 * k, 0)
+      g.stroke()
+    }
+    g.restore()
+  })
+  g.drawImage(pic, x, y, w, 1006 * k)
+}
+
+/* ---------- The Experiences page ---------- */
+
+/** A town at night: two rows of houses with lit windows */
+function town(g: Draw, t: number, x: number, y: number, w: number, h: number) {
+  g.fillStyle = '#2f3da8'
+  g.fillRect(x, y, w, h)
+  g.fillStyle = '#ffe3a6'
+  g.beginPath()
+  g.arc(x + w * 0.82, y + h * 0.2, 46, 0, 7)
+  g.fill()
+  ;[{ wide: 150, tall: 250, speed: 45, color: '#4a5bd6', lit: '#8f9cf0' }, { wide: 190, tall: 150, speed: 120, color: '#1f2a80', lit: GOLD }].forEach((row, r) => {
+    const gone = t * row.speed
+
+    for (let i = Math.floor(gone / row.wide); i * row.wide - gone < w; i++) {
+      const left = x + i * row.wide - gone
+      const tall = row.tall + ((i * 73 + r * 31) % 5) * 34
+      const top = y + h * 0.87 - tall
+
+      box(g, left, top, row.wide - 14, tall, 6, row.color)
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) if ((i * 7 + a * 5 + b * 3) % 4) box(g, left + 20 + a * 36, top + 24 + b * 46, 20, 26, 3, row.lit)
+    }
+  })
+  road(g, t, x, y, w, h, '#10153f')
+}
+/** Open space: stars, two planets and a path of light */
+function space(g: Draw, t: number, x: number, y: number, w: number, h: number) {
+  g.fillStyle = '#1a1745'
+  g.fillRect(x, y, w, h)
+  for (let i = 0; i < 46; i++) {
+    const far = 1 + (i % 3)
+
+    g.fillStyle = '#fff'
+    g.beginPath()
+    g.arc(x + w - ((t * 26 * far + i * 197) % (w + 20)), y + ((i * 131) % 100) * 0.0082 * h, 1.4 + far, 0, 7)
+    g.fill()
+  }
+  // The planets hang clear of the rider
+  const near = x + w * 0.86 - 22 * Math.sin(t * 0.5)
+  const far = x + w * 0.13 - 14 * Math.sin(t * 0.4)
+  const high = y + h * 0.27
+
+  g.fillStyle = CORAL
+  g.beginPath()
+  g.arc(far, y + h * 0.17, 40, 0, 7)
+  g.fill()
+  g.fillStyle = GOLD
+  g.beginPath()
+  g.arc(near, high, 72, 0, 7)
+  g.fill()
+  g.strokeStyle = LILAC
+  g.lineWidth = 12
+  g.beginPath()
+  g.ellipse(near, high, 118, 25, -0.3, -0.35, Math.PI + 0.35)
+  g.stroke()
+  road(g, t, x, y, w, h, '#7a68e8')
+}
+function road(g: Draw, t: number, x: number, y: number, w: number, h: number, color: string) {
+  g.fillStyle = color
+  g.fillRect(x, y + h * 0.86, w, h * 0.14)
+  g.fillStyle = '#fff'
+  for (let i = -((t * 420) % 170); i < w; i += 170) g.fillRect(x + i, y + h * 0.925, 92, 9)
+}
+
+const WORLDS = [land, town, space]
+/** Seconds in each world */
+const STAY = 3.6
+
+/** One rider on one screen. The world around them changes, and they ride on. */
+function custom({ g, t, pics }: Now) {
+  const n = Math.floor(t / STAY)
+  const k = ease(span(t % STAY, 0, 0.9))
+  const edge = SX + 18 + (SW - 36) * (1 - k)
+
+  shadow(g, 600, 764, 900)
+  box(g, 560, 600, 80, 150, 0, INK)
+  box(g, 400, 742, 400, 22, 11, INK)
+  screen(g, BLUE, () => {
+    const world = (i: number) => WORLDS[(i + WORLDS.length) % WORLDS.length](g, t, SX + 18, SY + 18, SW - 36, SH - 36)
+
+    if (k < 1) world(n - 1)
+    g.beginPath()
+    g.rect(edge, SY, SW, SH)
+    g.clip()
+    world(n)
+    if (k > 0 && k < 1) box(g, edge, SY, 12, SH, 0, '#fff')
+  })
+  bike(g, pics.rider, 290, 168 + Math.abs(Math.sin(t * 5)) * 4, 660, t)
+}
+
 /* ---------- The two events ---------- */
 
 const [SX, SY, SW, SH] = [90, 20, 1020, 620]
@@ -56,63 +228,69 @@ function screen(g: Draw, color: string, draw: () => void) {
   draw()
   g.restore()
 }
-/** A row of soft hills that slides to the left for ever */
-function hills(g: Draw, t: number, speed: number, foot: number, tall: number, wide: number, color: string) {
-  const off = (t * speed) % wide
 
-  g.fillStyle = color
+const LANTERNS: [x: number, drop: number, size: number, color: string][] = [[150, 70, 0.9, CORAL], [375, 150, 1.15, GOLD], [620, 110, 1, BLUE], [850, 165, 1.2, CORAL], [1060, 75, 0.9, GOLD]]
+
+/** The shopping festival: lanterns sway over two full bags. */
+function festival({ g, t }: Now) {
+  const rope = (x: number) => 20 + 120 * Math.sin((x / 1200) * Math.PI)
+
+  g.strokeStyle = INK
+  g.lineWidth = 6
   g.beginPath()
-  g.moveTo(SX, SY + SH)
-  for (let x = SX; x <= SX + SW; x += 12) g.lineTo(x, foot - tall * (0.5 + 0.5 * Math.sin(((x + off) / wide) * Math.PI * 2)))
-  g.lineTo(SX + SW, SY + SH)
-  g.fill()
-}
-
-/** Pedal Surge: she pedals, and the country on the big screen rushes past. */
-function race({ g, t, pics }: Now) {
-  screen(g, '#d3dcff', () => {
-    g.fillStyle = '#fff'
-    ;[[200, 110, 1], [760, 160, 0.75], [1180, 90, 0.9]].forEach(([x, y, k]) => {
-      const cx = SX + ((((x - t * 26) % 1300) + 1300) % 1300) - 130
-
-      g.beginPath()
-      g.ellipse(cx, y + 22 * k, 92 * k, 24 * k, 0, 0, 7)
-      g.ellipse(cx - 26 * k, y, 36 * k, 34 * k, 0, 0, 7)
-      g.ellipse(cx + 24 * k, y + 4 * k, 30 * k, 26 * k, 0, 0, 7)
-      g.fill()
-    })
-    hills(g, t, 60, 470, 150, 720, '#a9b9fb')
-    hills(g, t, 150, 560, 130, 560, GOLD)
-    g.fillStyle = '#2a2c36'
-    g.fillRect(SX, 545, SW, 110)
-    g.fillStyle = '#fff'
-    for (let x = -((t * 420) % 170); x < SW; x += 170) g.fillRect(SX + x, 588, 92, 9)
-  })
-  shadow(g, 640, 792, 860)
-  const k = 0.62
-  const x = 180 + 16 * Math.sin(t * 0.9)
-  const y = 166 + Math.abs(Math.sin(t * 5)) * 2
-
-  ;[337, 1150].forEach(wx => {
+  for (let x = 0; x <= 1200; x += 20) g.lineTo(x, rope(x))
+  g.stroke()
+  LANTERNS.forEach(([x, drop, size, color], i) => {
     g.save()
-    g.translate(x + wx * k, 166 + 775 * k)
-    g.fillStyle = '#d5cdfb'
-    g.beginPath()
-    g.arc(0, 0, 205 * k, 0, 7)
-    g.fill()
-    g.rotate(t * 6.5)
-    g.strokeStyle = '#fff'
+    g.translate(x, rope(x))
+    g.rotate(0.07 * Math.sin(t * 1.5 + i * 1.3))
     g.lineWidth = 5
-    for (let i = 0; i < 6; i++) {
-      g.rotate(Math.PI / 6)
+    g.beginPath()
+    g.moveTo(0, 0)
+    g.lineTo(0, drop)
+    g.stroke()
+    g.translate(0, drop)
+    g.scale(size, size)
+    box(g, -26, -8, 52, 16, 6, INK)
+    g.fillStyle = color
+    g.beginPath()
+    g.ellipse(0, 70, 76, 68, 0, 0, 7)
+    g.fill()
+    g.strokeStyle = 'rgba(255,255,255,.55)'
+    g.lineWidth = 6
+    for (const r of [22, 52]) {
       g.beginPath()
-      g.moveTo(-200 * k, 0)
-      g.lineTo(200 * k, 0)
+      g.ellipse(0, 70, r, 68, 0, 0, 7)
       g.stroke()
     }
+    box(g, -26, 132, 52, 16, 6, INK)
+    g.strokeStyle = INK
+    g.lineWidth = 5
+    g.beginPath()
+    g.moveTo(0, 148)
+    g.lineTo(0, 186)
+    g.stroke()
     g.restore()
+    g.strokeStyle = INK
   })
-  g.drawImage(pics.rider, x, y, 1377 * k, 1006 * k)
+  shadow(g, 600, 792, 780)
+  const bag = (x: number, w: number, h: number, color: string, side: string, turn: number) => {
+    g.save()
+    g.translate(x, 790)
+    g.rotate(turn)
+    g.strokeStyle = INK
+    g.lineWidth = 12
+    g.beginPath()
+    g.arc(0, -h, w * 0.2, Math.PI, 0)
+    g.stroke()
+    box(g, -w / 2, -h, w, h, 10, color)
+    g.fillStyle = side
+    g.fillRect(w / 2 - w * 0.2, -h, w * 0.2 - 10, h)
+    g.restore()
+  }
+
+  bag(470, 300, 330, BLUE, '#3650d6', 0.008 * Math.sin(t * 1.4))
+  bag(735, 240, 250, GOLD, '#f0a31c', 0.01 * Math.sin(t * 1.4 + 1))
 }
 
 const ANSWERS: [share: number, color: string][] = [[0.34, GOLD], [0.86, BLUE], [0.22, CORAL], [0.5, '#a99bf0']]
@@ -356,7 +534,8 @@ const step = { w: 800, h: 790, x: 0, y: 0, from: 9.5 }
 
 /** By the id of the event, or of the step */
 export const HOME: Record<string, Scene> = {
-  'ahmedabad-shopping-festival': { w: 1200, h: 812, x: 0, y: 0, from: 1, files: ['rider'], draw: race, alt: 'A woman races on a bike in front of a big screen where hills and a road rush past.' },
+  custom: { w: 1200, h: 790, x: 0, y: 0, from: 1.5, files: ['rider'], draw: custom, alt: 'A rider on a big screen crosses open country, then a town at night, then space.' },
+'ahmedabad-shopping-festival': { w: 1200, h: 812, x: 0, y: 0, from: 1, files: [], draw: festival, alt: 'Lanterns hang over two shopping bags.' },
   'startup-conclave-2026': { w: 1200, h: 812, x: 0, y: 0, from: 5.4, files: ['crowd'], draw: quiz, alt: 'A cheering hall answers a quiz from their phones. On the big screen the right answer turns green.' },
   'you-tell-us-about-the-event': { ...step, files: ['organiser'], draw: ask, alt: 'An organiser explains the date, the guests and the prizes.' },
   'we-design-and-build': { ...step, files: ['reach'], draw: build, alt: 'One of us puts the last piece into the event’s screen.' },
